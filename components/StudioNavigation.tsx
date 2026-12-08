@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
+import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
 import styles from "./navigation.module.css";
 
@@ -12,9 +13,15 @@ type Props = {
   labels: { navigation: string; language: string; menu: string; close: string; skip: string };
 };
 
+function LinkFeedback() {
+  const { pending } = useLinkStatus();
+  return pending ? <span className={styles.linkFeedback} aria-hidden="true" /> : null;
+}
+
 export default function StudioNavigation({ locale, page, home, links, languages, labels }: Props) {
   const header = useRef<HTMLElement>(null), menu = useRef<HTMLDetailsElement>(null);
   const id = useId();
+  const reducedMotion = useReducedMotion();
   const [open, setOpen] = useState(false), [active, setActive] = useState(page);
 
   useEffect(() => {
@@ -73,24 +80,30 @@ export default function StudioNavigation({ locale, page, home, links, languages,
   }, [open]);
 
   const closeMenu = () => { if (menu.current) menu.current.open = false; };
-  const navLinks = () => links.map(item => <Link key={item.key} href={item.href} onClick={closeMenu}
+  const navLinks = (desktop = false) => links.map(item => <Link key={item.key} href={item.href} onClick={closeMenu}
     className={item.key === "contact" ? styles.contact : undefined}
     aria-current={active === item.key ? (["about", "manifesto", "contact"].includes(item.key) ? "location" : "page") : undefined}>
-    <span>{item.label}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+    {desktop && active === item.key && (
+      <motion.span className={styles.activeMarker} layoutId={reducedMotion ? undefined : "active-link"}
+        initial={false} transition={{ type: "spring", stiffness: 430, damping: 38 }} aria-hidden="true" />
+    )}
+    <span>{item.label}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg><LinkFeedback />
   </Link>);
 
   return <header ref={header} className={styles.header} data-scrolled="false">
     <a className={styles.skip} href="#main-content" onClick={closeMenu}>{labels.skip}</a>
     <div className={styles.bar}>
-      <Link className={styles.brand} href={home} onClick={closeMenu} aria-label="Klex Studios">
+      <Link className={styles.brand} href={home} onClick={closeMenu}>
         <Image src="/logos/klex-logo.png" alt="" width={42} height={42} sizes="42px" />
-        <span>Klex<small>Studios</small></span>
+        <span>Klex{" "}<small>Studios</small></span>
       </Link>
-      <nav className={styles.desktop} aria-label={labels.navigation}>{navLinks()}</nav>
+      <LayoutGroup id={id}>
+        <nav className={styles.desktop} aria-label={labels.navigation}>{navLinks(true)}</nav>
+      </LayoutGroup>
       <nav className={styles.languages} aria-label={labels.language}>
         {languages.map(language => <Link key={language.key} href={language.href} onClick={closeMenu}
           lang={language.key} hrefLang={language.key} aria-current={language.key === locale ? "page" : undefined}
-          aria-label={language.key === "de" ? "Deutsch" : "English"}>{language.key.toUpperCase()}</Link>)}
+          aria-label={language.key === "de" ? "DE – Deutsch" : "EN – English"}>{language.key.toUpperCase()}<LinkFeedback /></Link>)}
       </nav>
       <details ref={menu} className={styles.mobile} onToggle={event => setOpen(event.currentTarget.open)}>
         <summary aria-controls={id} aria-label={open ? labels.close : labels.menu}>
@@ -99,7 +112,7 @@ export default function StudioNavigation({ locale, page, home, links, languages,
         <div className={styles.panel} id={id}>
           <nav aria-label={labels.navigation}>{navLinks()}</nav>
         </div>
-        <button className={styles.backdrop} type="button" onClick={closeMenu} aria-label={labels.close} tabIndex={-1} />
+        <button className={styles.backdrop} type="button" onClick={() => { closeMenu(); menu.current?.querySelector("summary")?.focus(); }} aria-label={labels.close} tabIndex={-1} />
       </details>
     </div>
     <div className={styles.progress} aria-hidden="true" />

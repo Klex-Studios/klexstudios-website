@@ -1,4 +1,10 @@
-import ProductEffects from "@/components/ProductEffects";
+import WebsiteUpdated from "./WebsiteUpdated";
+import ConceptMockup, { type ConceptView } from "./ConceptMockup";
+import { ChevronDown, FlaskConical, MessageSquare } from "lucide-react";
+import ElixaDemo from "./ElixaDemo";
+import ProductGallery from "./ProductGallery";
+import effects from "./effects.module.css";
+import PageEffects from "@/components/PageEffects";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -32,25 +38,12 @@ type TimelineItem = {
 
 type Preview = {
   label: string;
+  caption?: string;
   src?: string;
   objectPosition?: string;
-  image?: string;
-  eyebrow?: string;
+  view?: ConceptView;
   title?: string;
   text?: string;
-  metric?: string;
-  metricLabel?: string;
-  chips?: readonly string[];
-  action?: string;
-  kind?:
-    | "discover"
-    | "insight"
-    | "chat"
-    | "groups"
-    | "plans"
-    | "game"
-    | "round"
-    | "setup";
 };
 
 type ChangelogItem = {
@@ -110,15 +103,13 @@ export type ProductCaseStudyConfig = {
   platform: string;
 
   version?: string;
-  updated?: string;
   progress?: number;
 
   snapshot?: BuildSnapshot;
   heroMedia?: HeroMedia;
   heroPreviews?: readonly Preview[];
   showcase?: Showcase;
-
-  micro: readonly string[];
+  videos?: readonly { src: string; title: string; poster?: string; captions?: string }[];
 
   features: readonly Feature[];
 
@@ -166,81 +157,81 @@ export default function ProductCaseStudy({
     locale === "de"
       ? {
           status: "Status",
-          build: "Build",
+          build: "App-Version",
           platform: "Plattform",
-          stack: "Tech Stack",
           version: "Version",
-          updated: "Aktualisiert",
+          updated: "Seite aktualisiert",
           progress: "Entwicklungsstand",
-          buildSnapshot: "Current Build",
-          alreadyIn: "Bereits drin",
+          buildSnapshot: "Entwicklungsstand",
+          alreadyIn: "Schon fertig",
           nextUp: "Als Nächstes",
           currentStage: "Aktuelle Phase",
 
-          featuresKicker: "Core Features",
-          featuresTitle: "Was das Produkt anders macht.",
+          featuresKicker: "Funktionen",
+          featuresTitle: "Was du in der App machen kannst",
 
-          previewKicker: "Product Preview",
-          previewTitle: "Ein Blick auf das Produkt.",
+          previewKicker: "Vorschau",
+          previewTitle: "So soll die App funktionieren",
           previewLead:
-            "Ein konkreter Blick auf Produktlogik und UI-Richtung. Konzept-Screens können sich während der Entwicklung noch verändern.",
-          previewFallback: "Konzept-Screen",
+            "Wische durch die Ansichten oder benutze die Pfeile.",
+          previewFallback: "Konzept",
 
-          timelineLabel: "Roadmap",
+          timelineLabel: "Entwicklung",
 
-          changelogKicker: "Changelog",
-          changelogTitle: "Was sich zuletzt geändert hat.",
+          changelogKicker: "Updates",
+          changelogTitle: "Was sich geändert hat",
           changelogLead:
-            "Ein Blick auf die aktuelle Entwicklung des Produkts.",
+            "Änderungen an der App und an dieser Seite.",
 
-          techKicker: "Technology",
-          techTitle: "Technologie hinter dem Produkt.",
+          techKicker: "Technik",
+          techTitle: "Womit wir die App bauen",
 
-          back: "Alle Produkte",
+          back: "Alle Apps",
           contact: "Kontakt",
 
           finalKicker: "Klex Studios",
-          finalTitle: "Digitale Produkte für echte Momente.",
+          finalTitle: "Hast du Fragen zur App?",
         }
       : {
           status: "Status",
-          build: "Build",
+          build: "App-Version",
           platform: "Platform",
-          stack: "Tech stack",
           version: "Version",
-          updated: "Updated",
+          updated: "Page updated",
           progress: "Development progress",
-          buildSnapshot: "Current Build",
+          buildSnapshot: "Development status",
           alreadyIn: "Already in",
           nextUp: "Next up",
           currentStage: "Current stage",
 
-          featuresKicker: "Core Features",
-          featuresTitle: "What makes the product different.",
+          featuresKicker: "Features",
+          featuresTitle: "What you can do in the app",
 
-          previewKicker: "Product Preview",
-          previewTitle: "A look at the product.",
+          previewKicker: "Product concept",
+          previewTitle: "How it’s intended to work.",
           previewLead:
-            "A concrete look at the product logic and UI direction. Concept screens may still change during development.",
-          previewFallback: "Concept screen",
+            "Swipe through the screens or use the arrows.",
+          previewFallback: "Concept",
 
-          timelineLabel: "Roadmap",
+          timelineLabel: "Entwicklung",
 
-          changelogKicker: "Changelog",
-          changelogTitle: "What changed recently.",
+          changelogKicker: "Updates",
+          changelogTitle: "What’s changed",
           changelogLead:
-            "A look at the latest product development.",
+            "Changes to the app and this page.",
 
-          techKicker: "Technology",
-          techTitle: "Technology behind the product.",
+          techKicker: "Technik",
+          techTitle: "What we use to build the app",
 
-          back: "All products",
+          back: "All apps",
           contact: "Contact",
 
           finalKicker: "Klex Studios",
-          finalTitle: "Digital products for real moments.",
+          finalTitle: "Have a question about the app?",
         };
 
+  const heroScreens = (config.heroPreviews ?? []).filter(preview => preview.src).slice(0, 3);
+  const completed = config.timeline.items.filter(item => item.status === "done").length;
   const progress =
     typeof config.progress === "number"
       ? Math.min(100, Math.max(0, config.progress))
@@ -248,22 +239,23 @@ export default function ProductCaseStudy({
 
   return (
     <div
-      className={styles.page}
+      className={`${styles.page} ${effects.scope}`}
       data-product-page
       data-product={config.key}
       lang={locale}
       style={
         {
           "--product-accent": config.accent,
+          "--product-light": config.accent,
           "--product-accent-rgb": config.accentRgb,
         } as CSSProperties
       }
     >
-      <ProductEffects />
+      <PageEffects product />
 
       <HomeHeader locale={locale} page={config.key} />
 
-      <main className={styles.main}>
+      <main id="main-content" tabIndex={-1} className={styles.main}>
         {/* HERO */}
         <section className={styles.hero} id="top">
           <div className={styles.heroCopy} data-reveal="up">
@@ -290,13 +282,14 @@ export default function ProductCaseStudy({
               <a
                 href="#preview"
                 className={styles.primaryButton}
+                data-magnetic
               >
                 {config.primaryLabel}
                 <span aria-hidden="true">↘</span>
               </a>
 
               <a
-                href="#story"
+                href={config.key === "elixa" ? "#play" : "#story"}
                 className={styles.secondaryButton}
               >
                 {config.secondaryLabel}
@@ -304,23 +297,16 @@ export default function ProductCaseStudy({
               </a>
             </div>
 
-            <div className={styles.microRow}>
-              {config.micro.map((item) => (
-                <span key={item}>
-                  <i aria-hidden="true" />
-                  {item}
-                </span>
-              ))}
-            </div>
           </div>
 
           <div
             className={styles.heroVisual}
-            aria-label={`${config.name} product preview`}
+            data-scroll-visual
+            aria-label={`${config.name} · ${locale === "de" ? "Produktvorschau" : "Product preview"}`}
             data-reveal="fade"
             data-reveal-delay="120"
             data-parallax
-            data-count={(config.heroPreviews ?? config.previews ?? []).slice(0, 3).length}
+            data-count={heroScreens.length}
           >
             <div
               className={styles.heroGlow}
@@ -351,14 +337,10 @@ export default function ProductCaseStudy({
                 )}
               </div>
             ) : (
-              (config.heroPreviews ?? config.previews ?? [])
-                .slice(0, 3)
-                .map((preview, index) => (
+              heroScreens.map((preview, index) => (
                   <PhonePreview
                     key={preview.label}
                     preview={preview}
-                    logo={config.logo}
-                    fallback={ui.previewFallback}
                     index={index}
                   />
                 ))
@@ -404,10 +386,10 @@ export default function ProductCaseStudy({
             data-reveal-delay="180"
           >
             <span>
-              {config.updated ? ui.updated : ui.stack}
+              {ui.updated}
             </span>
             <strong>
-              {config.updated ?? config.techStack[0]}
+              <WebsiteUpdated locale={locale} />
             </strong>
           </article>
         </section>
@@ -527,14 +509,13 @@ export default function ProductCaseStudy({
             id={`${config.key}-features`}
           />
 
-          <div className={styles.featureGrid}>
+          <div className={styles.featureGrid} data-feature-list>
             {config.features.map((feature, index) => (
               <article
                 key={feature.title}
                 className={styles.featureCard}
                 data-reveal="up"
-                data-reveal-delay={index * 70}
-                data-tilt
+                data-reveal-delay={index * 55}
               >
                 <div className={styles.featureTop}>
                   <span
@@ -543,18 +524,18 @@ export default function ProductCaseStudy({
                   >
                     {feature.icon}
                   </span>
-
-                  <span className={styles.featureNumber}>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </div>
 
-                <h3>{feature.title}</h3>
-                <p>{feature.text}</p>
+                <div className={styles.featureCopy}>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.text}</p>
+                </div>
               </article>
             ))}
           </div>
         </section>
+
+        {config.key === "elixa" && <ElixaDemo german={locale === "de"} />}
 
         {/* PRODUCT PREVIEW */}
         {config.showcase ? (
@@ -644,30 +625,52 @@ export default function ProductCaseStudy({
                 </p>
               </div>
 
-              <div
-                className={styles.previewStage}
-                data-reveal="fade"
-                data-parallax
-                data-count={config.previews.length}
-              >
-                <div
-                  className={styles.previewGlow}
-                  aria-hidden="true"
-                />
-
-                {config.previews.map((preview, index) => (
-                  <PhonePreview
-                    key={preview.label}
-                    preview={preview}
-                    logo={config.logo}
-                    fallback={ui.previewFallback}
-                    index={index}
-                    large
-                  />
-                ))}
-              </div>
+              <ProductGallery german={locale === "de"} label={config.previewTitle ?? ui.previewTitle}
+                items={[...config.previews, ...(config.key === "elixa" ? config.heroPreviews ?? [] : [])].map(preview => ({
+                  label: preview.label,
+                  title: preview.title,
+                  src: preview.src,
+                  caption: preview.caption ?? preview.text,
+                  screen: preview.src
+                    ? <Image className={styles.carouselScreenshot} src={preview.src} alt={preview.label}
+                        width={490} height={1190} sizes="(max-width: 760px) 61vw, 278px" quality={90} />
+                    : preview.view
+                      ? <ConceptMockup portrait view={preview.view} german={locale === "de"} label={preview.label} badge={ui.previewFallback} />
+                      : null,
+                }))}
+              />
+              {config.videos?.length ? (
+                <div className={styles.videoGrid}>
+                  {config.videos.map(video => (
+                    <figure key={video.src}>
+                      <video controls playsInline preload="none" poster={video.poster} src={video.src} aria-label={video.title}>
+                        {video.captions && <track kind="captions" src={video.captions} srcLang={locale} label={locale.toUpperCase()} default />}
+                      </video>
+                      <figcaption>{video.title}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              ) : null}
             </section>
           )
+        )}
+
+        {config.key === "elixa" && (
+          <section className={styles.section + " " + styles.plusSection} aria-labelledby="plus-title" data-reveal="up">
+            <div>
+              <p className={styles.kicker}>{locale === "de" ? "Im Test" : "In testing"}</p>
+              <h2 id="plus-title">Elixa Plus</h2>
+              <p>{locale === "de"
+                ? "Im Android-Test prüfen wir, ob man Elixa Plus kaufen kann und der Kauf funktioniert."
+                : "In the Android test, we’re checking whether people can buy Elixa Plus and whether the purchase works."}</p>
+            </div>
+            <div className={styles.plusPanel}>
+              <FlaskConical size={24} aria-hidden="true" />
+              <p>{locale === "de"
+                ? "Wir testen den Kauf, bevor Elixa im Play Store erscheint."
+                : "We’re testing purchases before Elixa goes live on Google Play."}</p>
+            </div>
+          </section>
         )}
 
         {/* STORY */}
@@ -730,6 +733,12 @@ export default function ProductCaseStudy({
             </h2>
 
             <p>{config.timeline.lead}</p>
+            <div className={styles.milestoneProgress}>
+              <span>{completed} {locale === "de" ? "von" : "of"} {config.timeline.items.length}
+                {locale === "de" ? " Meilensteinen abgeschlossen" : " milestones complete"}</span>
+              <progress max={config.timeline.items.length} value={completed}
+                aria-label={locale === "de" ? "Abgeschlossene Meilensteine" : "Completed milestones"} />
+            </div>
           </div>
 
           <div className={styles.timeline}>
@@ -751,16 +760,21 @@ export default function ProductCaseStudy({
                   )}
                 </div>
 
-                <div className={styles.timelineContent}>
-                  {item.meta && (
-                    <span className={styles.timelineMeta}>
-                      {item.meta}
+                <details data-disclosure open={item.status === "current"} className={styles.timelineContent}>
+                  <summary className={styles.milestoneSummary}>
+                    <span>
+                      <span className={styles.timelineStatus} data-status={item.status}>
+                        {locale === "de"
+                          ? { done: "Abgeschlossen", current: "In Arbeit", planned: "Geplant" }[item.status]
+                          : { done: "Complete", current: "In progress", planned: "Planned" }[item.status]}
+                      </span>
+                      {item.meta && <span className={styles.timelineMeta}>{item.meta}</span>}
+                      <strong>{item.title}</strong>
                     </span>
-                  )}
-
-                  <h3>{item.title}</h3>
+                    <ChevronDown size={18} aria-hidden="true" />
+                  </summary>
                   <p>{item.text}</p>
-                </div>
+                </details>
               </article>
             ))}
           </div>
@@ -800,10 +814,10 @@ export default function ProductCaseStudy({
                       {entry.date}
                     </span>
 
-                    <div>
-                      <h3>{entry.title}</h3>
+                    <details data-disclosure open={index === 0}>
+                      <summary><strong>{entry.title}</strong><ChevronDown size={17} aria-hidden="true" /></summary>
                       <p>{entry.text}</p>
-                    </div>
+                    </details>
                   </article>
                 ))}
               </div>
@@ -865,17 +879,17 @@ export default function ProductCaseStudy({
             </Link>
 
             <Link
-              href={`${routeFor(locale, "home")}#contact`}
+              href={"mailto:info.klexstudios@gmail.com?subject=" + encodeURIComponent(config.name + (locale === "de" ? " – Rückmeldung" : " – Feedback"))}
               className={styles.secondaryButton}
             >
-              {ui.contact}
-              <span aria-hidden="true">↗</span>
+              {locale === "de" ? "Feedback geben" : "Send feedback"}
+              <MessageSquare size={17} aria-hidden="true" />
             </Link>
           </div>
         </section>
       </main>
 
-      <HomeFooter locale={locale} />
+      <HomeFooter locale={locale} page={config.key} />
     </div>
   );
 }
@@ -903,177 +917,32 @@ function SectionHeading({
   );
 }
 
-function PhonePreview({
-  preview,
-  logo,
-  fallback,
-  index,
-  large = false,
-}: {
+function PhonePreview({ preview, index }: {
   preview: Preview;
-  logo: string;
-  fallback: string;
   index: number;
-  large?: boolean;
 }) {
+  if (!preview.src) return null;
   const depth = index === 1 ? "1.25" : "0.8";
 
   return (
-    <figure
-      className={`${styles.phoneWrap} ${
-        large ? styles.phoneLarge : ""
-      } ${styles[`phone${index + 1}`] ?? ""}`}
-      data-parallax-layer={preview.src ? undefined : depth}
-    >
-      <div className={`${styles.phone} ${preview.src ? styles.phoneRealScreen : ""}`}>
-        <div
-          className={styles.dynamicIsland}
-          aria-hidden="true"
-        />
-
+    <figure className={[styles.phoneWrap, styles["phone" + (index + 1)]].join(" ")}
+      data-parallax-layer={depth}>
+      <div className={styles.phone + " " + styles.phoneRealScreen}>
         <div className={styles.phoneScreen}>
-          {preview.src ? (
-            <Image
-              src={preview.src}
-              alt={preview.label}
-              fill
-              unoptimized
-              priority={large || index === 1}
-              sizes={large ? "(max-width: 760px) 44vw, 360px" : "(max-width: 1100px) 26vw, 320px"}
-              className={styles.screenImage}
-              style={{ objectPosition: preview.objectPosition ?? "center top" }}
-            />
-          ) : (
-            <ConceptPreview
-              preview={preview}
-              logo={logo}
-              fallback={fallback}
-            />
-          )}
-        </div>
-      </div>
-
-      <figcaption>
-        {preview.label}
-      </figcaption>
-    </figure>
-  );
-}
-
-function ConceptPreview({
-  preview,
-  logo,
-  fallback,
-}: {
-  preview: Preview;
-  logo: string;
-  fallback: string;
-}) {
-  const iconByKind: Record<NonNullable<Preview["kind"]>, string> = {
-    discover: "◇",
-    insight: "◎",
-    chat: "↗",
-    groups: "◌",
-    plans: "⌁",
-    game: "✦",
-    round: "↻",
-    setup: "＋",
-  };
-
-  const icon = preview.kind
-    ? iconByKind[preview.kind]
-    : "✦";
-
-  return (
-    <div className={styles.conceptScreen}>
-      <div className={styles.conceptTopbar}>
-        <div className={styles.conceptBrand}>
           <Image
-            src={logo}
-            alt=""
-            width={24}
-            height={24}
-          />
-          <span>{preview.eyebrow ?? fallback}</span>
-        </div>
-
-        <span
-          className={styles.conceptStatusDot}
-          aria-hidden="true"
-        />
-      </div>
-
-      {preview.image ? (
-        <div className={styles.conceptPhoto}>
-          <Image
-            src={preview.image}
-            alt=""
+            src={preview.src}
+            alt={preview.label}
             fill
-            sizes="300px"
-            className={styles.conceptPhotoImage}
+            quality={90}
+            loading="eager"
+            fetchPriority={index === 1 ? "high" : undefined}
+            sizes="(max-width: 760px) 64vw, 320px"
+            className={styles.screenImage}
+            style={{ objectPosition: preview.objectPosition ?? "center top" }}
           />
-
-          <div className={styles.conceptPhotoShade} />
-
-          <div className={styles.conceptPhotoCopy}>
-            <span>{preview.metric ?? preview.label}</span>
-            <strong>
-              {preview.title ?? preview.label}
-            </strong>
-
-            {preview.text && (
-              <p>{preview.text}</p>
-            )}
-          </div>
         </div>
-      ) : (
-        <div className={styles.conceptPanel}>
-          <span className={styles.conceptIcon}>
-            {icon}
-          </span>
-
-          {preview.metric && (
-            <div className={styles.conceptMetric}>
-              <strong>{preview.metric}</strong>
-              {preview.metricLabel && (
-                <span>{preview.metricLabel}</span>
-              )}
-            </div>
-          )}
-
-          <h4>{preview.title ?? preview.label}</h4>
-
-          {preview.text && (
-            <p>{preview.text}</p>
-          )}
-
-          <div className={styles.conceptRows} aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-        </div>
-      )}
-
-      {preview.chips && preview.chips.length > 0 && (
-        <div className={styles.conceptChips}>
-          {preview.chips.slice(0, 4).map((chip) => (
-            <span key={chip}>{chip}</span>
-          ))}
-        </div>
-      )}
-
-      <div className={styles.conceptAction}>
-        <span>{preview.action ?? preview.label}</span>
-        <span aria-hidden="true">→</span>
       </div>
-
-      <div className={styles.conceptNav} aria-hidden="true">
-        <span />
-        <span className={styles.conceptNavActive} />
-        <span />
-        <span />
-      </div>
-    </div>
+      <figcaption>{preview.label}</figcaption>
+    </figure>
   );
 }

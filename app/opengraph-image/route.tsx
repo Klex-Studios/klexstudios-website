@@ -1,12 +1,12 @@
+/* eslint-disable @next/next/no-img-element -- ImageResponse renders embedded PNGs through Satori. */
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Klex Studios – Noxa, Reson, Elixa";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
+export const dynamic = "force-static";
 
-export default async function SocialImage() {
+export async function GET() {
   const brands = [
     { name: "Klex", file: "klex-logo.png" },
     { name: "Noxa", file: "noxa-logo.png" },

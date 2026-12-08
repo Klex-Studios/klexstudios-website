@@ -28,6 +28,6 @@ export default function LegalPage({ locale, kind, children }: { locale: Locale; 
         </section>
       </div>
     </main>
-    <HomeFooter locale={locale} />
+    <HomeFooter locale={locale} page={kind} />
   </div>;
 }

@@ -1,291 +1,108 @@
-import type { Metadata } from "next";
+﻿import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
-
 import ProductCaseStudy from "@/components/ProductCaseStudy";
-import {
-  getDictionary,
-  isLocale,
-  type Locale,
-} from "@/lib/i18n";
+import { getDictionary, isLocale } from "@/lib/i18n";
 
-type Props = {
-  params: Promise<{
-    locale: string;
-  }>;
-};
+type Props = { params: Promise<{ locale: string }> };
 
-async function getLocale(
-  params: Props["params"]
-): Promise<Locale> {
+async function getLocale(params: Props["params"]) {
   const { locale } = await params;
-
-  if (!isLocale(locale)) {
-    notFound();
-  }
-
+  if (!isLocale(locale)) notFound();
   return locale;
 }
 
-export async function generateMetadata({
-  params,
-}: Props): Promise<Metadata> {
-  const locale = await getLocale(params);
-  const t = getDictionary(locale).noxa;
-
-  return {
-    title: "Noxa | Klex Studios",
-    description: t.lead,
-    alternates: {
-      canonical: `/${locale}/noxa`,
-      languages: {
-        de: "/de/noxa",
-        en: "/en/noxa",
-      },
-    },
-  };
+export async function generateMetadata({ params }: Props) {
+  return pageMetadata(await getLocale(params), "noxa");
 }
 
-export default async function NoxaPage({
-  params,
-}: Props) {
+export default async function NoxaPage({ params }: Props) {
   const locale = await getLocale(params);
-  const t = getDictionary(locale).noxa;
   const de = locale === "de";
+  const t = getDictionary(locale).noxa;
 
   return (
-    <ProductCaseStudy
-      locale={locale}
-      config={{
-        key: "noxa",
-
-        name: "Noxa",
-        logo: "/logos/noxa-logo.png",
-
-        accent: "#3B6DFF",
-        accentRgb: "59, 109, 255",
-
-        kicker: t.kicker,
-
-        title: (
-          <>
-            {t.titleA}
-            <br />
-            {t.titleB}
-            <br />
-            <span>
-              {t.titleAccentA}
-              <br />
-              {t.titleAccentB}
-            </span>
-          </>
-        ),
-
-        lead: t.lead,
-
-        primaryLabel: t.primary,
-        secondaryLabel: t.secondary,
-
-        status: t.placeholderStatus,
-        build: de ? "Konzept" : "Concept",
-        platform: "Mobile",
-
-        version: de ? "Konzept" : "Concept",
-        updated: "02.10.2026",
-
-        snapshot: {
-          kicker: "Current Build",
-          title: de
-            ? "Aus einer Idee wird ein klares Produktkonzept."
-            : "Turning an idea into a clear product concept.",
-          lead: de
-            ? "Noxa ist bewusst noch früher als Reson und Elixa. Aktuell wird festgelegt, wie Menschen, Gruppen und spontane Pläne sinnvoll zusammenkommen sollen."
-            : "Noxa is intentionally earlier than Reson and Elixa. The current work defines how people, groups and spontaneous plans should come together.",
-          current: de ? "Produktkonzept" : "Product concept",
-          done: de
-            ? [
-                "Social-Discovery-Zielbild definiert",
-                "Kernfälle Menschen, Gruppen und Pläne festgelegt",
-                "Erste Produkt- und UX-Richtung ausgearbeitet",
-              ]
-            : [
-                "Social-discovery vision defined",
-                "Core cases for people, groups and plans defined",
-                "Initial product and UX direction developed",
-              ],
-          next: de
-            ? [
-                "UX-Flows konkretisieren",
-                "Ersten Mobile-Prototyp bauen",
-                "Konzept mit Nutzern validieren",
-              ]
-            : [
-                "Detail the UX flows",
-                "Build the first mobile prototype",
-                "Validate the concept with users",
-              ],
-          note: de
-            ? "Die UI-Screens sind bewusst als Concept Preview gekennzeichnet."
-            : "The UI screens are intentionally presented as concept previews.",
+    <ProductCaseStudy locale={locale} config={{
+      key: "noxa",
+      name: "Noxa",
+      logo: "/logos/noxa-logo.png",
+      accent: "#3B6DFF",
+      accentRgb: "59, 109, 255",
+      kicker: t.kicker,
+      title: <>{t.titleA} <span>{t.titleB}</span></>,
+      lead: t.lead,
+      primaryLabel: de ? "Vorschau ansehen" : "See preview",
+      secondaryLabel: de ? "Für wen ist Noxa?" : "Who is Noxa for?",
+      status: de ? "In Planung" : "In planning",
+      build: de ? "App-Entwurf" : "App design",
+      platform: "Mobile",
+      snapshot: {
+        kicker: de ? "Entwicklungsstand" : "Development status",
+        title: de ? "Noxa ist noch in Planung" : "Noxa is still in planning",
+        lead: de
+          ? "Wir planen, wie du Leute zum Ausgehen findest, einer Runde beitrittst und einen Treffpunkt ausmachst."
+          : "We’re planning how you’ll find people to go out with, join a group and agree on a place to meet.",
+        current: de ? "App entwerfen" : "Designing the app",
+        done: de
+          ? ["Festgelegt, für wen Noxa gedacht ist", "Geplant, wie du eine Runde findest und mitgehst", "Erste Entwürfe für die App erstellt"]
+          : ["Decided who Noxa is for", "Planned how you’ll find and join a group", "Drew up the first app designs"],
+        next: de
+          ? ["Die Schritte in der App genauer ausarbeiten", "Eine erste Testversion fürs Handy bauen", "Die App-Idee mit Nutzern testen"]
+          : ["Work out the steps in the app", "Build the first test version for phones", "Test the idea with users"],
+      },
+      features: t.features,
+      story: {
+        kicker: t.storyKicker,
+        title: <>{t.storyTitleA} {t.storyTitleB}</>,
+        text: t.storyText,
+        points: t.principles,
+      },
+      heroMedia: {
+        src: "/images/home/noxa-friends-v2.webp",
+        alt: "",
+        badge: de ? "Bild zur App-Idee" : "Concept image",
+      },
+      previewTitle: de ? "So findest du eine Runde fürs Ausgehen" : "How to find a group to go out with",
+      previewLead: de
+        ? "Spiel einen Beispielabend in Berlin durch. Finde eine Runde, frag nach einem freien Platz und schau, wo ihr euch vorm Club trefft."
+        : "Try a sample night out in Berlin. Find a group, ask to join and see where you’ll meet before heading to the club.",
+      previews: [
+        {
+          view: "discover",
+          label: de ? "Heute Abend" : "Tonight",
+          title: de ? "Wer geht heute raus?" : "Who’s going out tonight?",
+          text: de ? "Leas Runde geht heute in einen Club am Ostkreuz. Zwei Plätze sind frei." : "Lea’s group is going to a club near Ostkreuz. There’s room for two more.",
         },
-
-        micro: [
-          t.status1,
-          t.status2,
-        ],
-
-        features: t.features,
-
-        story: {
-          kicker: t.storyKicker,
-
-          title: (
-            <>
-              {t.storyTitleA}
-              <br />
-              {t.storyTitleB}
-            </>
-          ),
-
-          text: t.storyText,
-          points: t.principles,
+        {
+          view: "groups",
+          label: de ? "Anschluss finden" : "Join a group",
+          title: de ? "Frag, ob du mitkommen kannst" : "Ask if you can join",
+          text: de ? "Du siehst, wer mitgeht. Tippe auf die Anfrage, um es in der Vorschau auszuprobieren." : "See who’s going. Tap the button to try asking to join.",
         },
-
-        previews: [
-          {
-            label: de ? "Entdecken" : "Discover",
-            image: "/images/home/noxa-friends-v2.webp",
-            eyebrow: de ? "Social Discovery" : "Social discovery",
-            title: de
-              ? "Menschen und Gruppen in deiner Nähe."
-              : "People and groups nearby.",
-            text: de
-              ? "Nicht Content konsumieren, sondern etwas unternehmen."
-              : "Less content consumption, more real-world activity.",
-            metric: de ? "In der Nähe" : "Nearby",
-            chips: de
-              ? ["Leute", "Gruppen", "Interessen"]
-              : ["People", "Groups", "Interests"],
-            action: de ? "Entdecken" : "Discover",
-            kind: "discover",
-          },
-          {
-            label: de ? "Gruppen" : "Groups",
-            eyebrow: de ? "Gemeinsam statt allein" : "Together, not alone",
-            title: de
-              ? "Aus Interessen werden Gruppen."
-              : "Interests turn into groups.",
-            text: de
-              ? "Kleine Gruppen rund um gemeinsame Aktivitäten und echte Treffen."
-              : "Small groups built around shared activities and real meetings.",
-            metric: "4–8",
-            metricLabel: de
-              ? "Personen pro Gruppe"
-              : "people per group",
-            chips: de
-              ? ["Outdoor", "Kaffee", "Events"]
-              : ["Outdoor", "Coffee", "Events"],
-            action: de ? "Gruppe ansehen" : "View group",
-            kind: "groups",
-          },
-          {
-            label: de ? "Pläne in der Nähe" : "Nearby plans",
-            eyebrow: de ? "Spontane Pläne" : "Spontaneous plans",
-            title: de
-              ? "Heute noch etwas machen."
-              : "Make plans for today.",
-            text: de
-              ? "Einfache Vorschläge für Aktivitäten, Orte und kleine Treffen."
-              : "Simple suggestions for activities, places and small meetups.",
-            metric: de ? "Heute" : "Today",
-            metricLabel: de
-              ? "statt irgendwann"
-              : "instead of someday",
-            chips: de
-              ? ["Spontan", "Lokal", "Gemeinsam"]
-              : ["Spontaneous", "Local", "Together"],
-            action: de ? "Plan ansehen" : "View plan",
-            kind: "plans",
-          },
-        ],
-
-        timeline: {
-          kicker: "Roadmap",
-
-          title: de
-            ? "Von der Idee zum Prototyp."
-            : "From idea to prototype.",
-
-          lead: de
-            ? "Noxa befindet sich aktuell in der Konzeptphase. Der Fokus liegt auf Produktlogik, Nutzerflüssen und einem ersten testbaren Mobile-Prototyp."
-            : "Noxa is currently in the concept phase. The focus is on product logic, user flows and a first testable mobile prototype.",
-
-          items: [
-            {
-              meta: de ? "Aktuell" : "Current",
-              title: de
-                ? "Produktkonzept"
-                : "Product concept",
-              text: de
-                ? "Kernproblem, Zielgruppe und grundlegende Social-Discovery-Mechaniken definieren."
-                : "Define the core problem, target audience and fundamental social-discovery mechanics.",
-              status: "current",
-            },
-            {
-              meta: de
-                ? "Als Nächstes"
-                : "Next",
-              title: de
-                ? "UX & Nutzerflüsse"
-                : "UX & user flows",
-              text: de
-                ? "Discovery, Gruppen, Profile und reale Treffen als klare Nutzerflüsse ausarbeiten."
-                : "Design discovery, groups, profiles and real-world meetings as clear user flows.",
-              status: "planned",
-            },
-            {
-              title: de
-                ? "Mobile-Prototyp"
-                : "Mobile prototype",
-              text: de
-                ? "Die wichtigsten Funktionen als ersten testbaren Mobile-Prototyp umsetzen."
-                : "Implement the core functionality as a first testable mobile prototype.",
-              status: "planned",
-            },
-            {
-              title: de
-                ? "Validierung"
-                : "Validation",
-              text: de
-                ? "Mit echten Nutzern prüfen, ob Noxa tatsächlich zu mehr realen Kontakten und Plänen führt."
-                : "Test with real users whether Noxa actually leads to more real-world connections and plans.",
-              status: "planned",
-            },
-          ],
+        {
+          view: "plans",
+          label: de ? "Treffpunkt" : "Meeting point",
+          title: de ? "Ihr trefft euch am Ostkreuz" : "Meet at Ostkreuz",
+          text: de ? "Lea wartet um 22:30 Uhr am Haupteingang. Von dort geht ihr zusammen zum Club." : "Lea will wait at the main entrance at 10:30 pm. From there you’ll head to the club together.",
         },
-
-        changelog: [
-          {
-            date: "02.10.2026",
-            title: de
-              ? "Produktdarstellung überarbeitet"
-              : "Product presentation redesigned",
-            text: de
-              ? "Noxa erhält eine neue Case-Study-Struktur mit Roadmap, Feature-Showcase, Product Preview und Tech Stack."
-              : "Noxa now uses a new case-study structure with roadmap, feature showcase, product preview and tech stack.",
-          },
+      ],
+      timeline: {
+        kicker: de ? "Entwicklung" : "Development",
+        title: de ? "Von der Idee zur ersten Testversion" : "From idea to first test version",
+        lead: de ? "Wir planen die App und bauen danach eine erste Version zum Ausprobieren." : "We’re planning the app. Next we’ll build a first version for people to try.",
+        items: [
+          { title: de ? "Die App planen" : "Plan the app", text: de ? "Festlegen, für wen die App ist und wie man damit Anschluss findet." : "Decide who the app is for and how people will find a group to join.", status: "current" },
+          { title: de ? "Die App entwerfen" : "Design the app", text: de ? "Entwerfen, wie du Leute findest, Profile ansiehst und Treffen verabredest." : "Design how you’ll find people, view profiles and arrange to meet.", status: "planned" },
+          { title: de ? "Erste Testversion bauen" : "Build the first test version", text: de ? "Die wichtigsten Funktionen in einer ersten Handy-App umsetzen." : "Build a test app with the main features.", status: "planned" },
+          { title: de ? "Die App mit Nutzern testen" : "Test the app with users", text: de ? "Prüfen, ob Leute über Noxa eine Runde finden und sich zum Ausgehen treffen." : "See whether people can find a group and make plans to go out together.", status: "planned" },
         ],
-
-        techStack: [
-          "React Native",
-          "Expo",
-          "Supabase",
-          "Product Design",
-        ],
-
-        techNote: de
-          ? "Geplanter Mobile-Stack für die Entwicklung eines testbaren Noxa-Prototyps."
-          : "Planned mobile stack for building a testable Noxa prototype.",
-      }}
-    />
+      },
+      changelog: [{
+        date: "02.10.2026",
+        title: de ? "Produktseite überarbeitet" : "Product page updated",
+        text: de ? "Die Seite zeigt jetzt die geplanten Funktionen, eine App-Vorschau und die nächsten Entwicklungsschritte." : "The page now shows the planned features, an app preview and what’s next in development.",
+      }],
+      techStack: ["React Native", "Expo", "Supabase"],
+      techNote: de ? "Diese Werkzeuge sind für die erste Testversion von Noxa geplant." : "These are the tools we plan to use for Noxa’s first test version.",
+    }} />
   );
 }

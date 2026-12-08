@@ -1,4 +1,4 @@
-.page {
+﻿.page {
   --home-text: #f5f7fb;
   --home-muted: #bec5d6;
   --home-line: rgba(153, 180, 215, .28);
@@ -75,15 +75,6 @@
 .heroVisual { position: relative; min-width: 0; align-self: stretch; display: grid; align-items: center; }
 .heroGlow { position: absolute; inset: 6% -8%; background: radial-gradient(ellipse at 30% 30%, rgba(39, 228, 154, .12), transparent 50%), radial-gradient(ellipse at 80% 65%, rgba(70, 90, 255, .2), transparent 52%), radial-gradient(ellipse at 45% 83%, rgba(160, 76, 255, .12), transparent 50%); filter: blur(20px); pointer-events: none; }
 .heroArtwork { position: relative; width: 108%; margin-left: -8%; }
-.heroImage { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 40px rgba(7, 63, 101, .12)); }
-.orbBrand { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 5px; transform: translate(-50%, -50%); pointer-events: none; }
-.orbBrand img { display: block; width: 100%; height: auto; object-fit: contain; }
-.orbBrand > span { color: #f5f7fb; font-size: clamp(9px, 1vw, 15px); font-weight: 650; line-height: 1.3; white-space: nowrap; text-shadow: 0 2px 12px #000; }
-.studioOrb { left: 51.5%; top: 42%; width: 20%; }
-.studioOrb > span { font-size: clamp(10px, 1.2vw, 18px); }
-.noxaOrb { left: 22.4%; top: 18.7%; width: 11%; }
-.resonOrb { left: 85.2%; top: 45.6%; width: 11%; }
-.elixaOrb { left: 38.4%; top: 79%; width: 11%; }
 .purpose { margin-top: 28px; }
 .content .purposeLabel { margin-bottom: 9px; color: #97a6ba; font-size: 10px; line-height: 1.5; letter-spacing: .16em; text-transform: uppercase; }
 .purposeList { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; }
@@ -94,7 +85,7 @@
 .purposeList li:last-child svg { color: var(--home-mint); }
 .purposeList span { font-size: 10px; line-height: 1.6; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
 
-.appsSection { padding-block: 42px 46px; border-block: 1px solid var(--home-line); scroll-margin-top: 24px; }
+.appsSection { position: relative; padding-block: 42px 46px; border-block: 1px solid var(--home-line); scroll-margin-top: 24px; }
 .sectionHeading { display: grid; grid-template-columns: .9fr 1.15fr auto; align-items: center; gap: 32px; margin-bottom: 30px; }
 .content .sectionTitle { color: var(--home-text); font-size: clamp(35px, 3.75vw, 54px); line-height: 1.08; letter-spacing: -.04em; font-weight: 700; }
 .sectionHeading .sectionTitle { margin-top: 9px; }
@@ -214,8 +205,6 @@
   .purposeList span { font-size: 9px; }
   .heroVisual { max-width: 600px; width: 100%; margin-inline: auto; }
   .heroArtwork { width: 100%; margin: 0; }
-  .orbBrand > span { font-size: clamp(9px, 2.2vw, 14px); }
-  .studioOrb > span { font-size: clamp(10px, 2.7vw, 17px); }
   .sectionHeading { grid-template-columns: 1fr; gap: 18px; }
   .sectionHeading .textLink { grid-column: 1; }
   .sectionLead { max-width: 600px; font-size: 15px; }
@@ -580,91 +569,147 @@
   }
 }
 
-/* KLEX_BUBBLE_INTEGRATION_START
-   5 getrennte Bilder bleiben erhalten:
-   1 Bubble-Basis + 4 Logo-Layer.
-   Die Bubble-Basis wird per CSS-Maske freigestellt, damit kein rechteckiger
-   Bildhintergrund mehr sichtbar ist. */
-.heroImage {
-  aspect-ratio: 1448 / 1086;
-  object-fit: contain;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201448%201086%22%3E%0A%3Cfilter%20id%3D%22b%22%20x%3D%22-5%25%22%20y%3D%22-5%25%22%20width%3D%22110%25%22%20height%3D%22110%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%224%22%2F%3E%3C%2Ffilter%3E%0A%3Cg%20fill%3D%22white%22%20filter%3D%22url%28%23b%29%22%3E%0A%3Cellipse%20cx%3D%22300%22%20cy%3D%22234%22%20rx%3D%22151%22%20ry%3D%22146%22%2F%3E%0A%3Cellipse%20cx%3D%22691%22%20cy%3D%22444%22%20rx%3D%22261%22%20ry%3D%22249%22%2F%3E%0A%3Cellipse%20cx%3D%221118%22%20cy%3D%22474%22%20rx%3D%22144%22%20ry%3D%22139%22%2F%3E%0A%3Cellipse%20cx%3D%22507%22%20cy%3D%22764%22%20rx%3D%22146%22%20ry%3D%22151%22%2F%3E%0A%3Cpath%20d%3D%22M395%20318%20L431%20310%20L477%20331%20L505%20352%20L481%20380%20L446%20376%20L413%20359%20L387%20344%20Z%22%2F%3E%0A%3Cpath%20d%3D%22M924%20407%20L958%20421%20L989%20433%20L1015%20454%20L995%20486%20L968%20491%20L942%20474%20L920%20460%20Z%22%2F%3E%0A%3Cpath%20d%3D%22M578%20611%20L606%20625%20L607%20653%20L585%20681%20L562%20706%20L531%20695%20L530%20666%20L549%20639%20Z%22%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201448%201086%22%3E%0A%3Cfilter%20id%3D%22b%22%20x%3D%22-5%25%22%20y%3D%22-5%25%22%20width%3D%22110%25%22%20height%3D%22110%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%224%22%2F%3E%3C%2Ffilter%3E%0A%3Cg%20fill%3D%22white%22%20filter%3D%22url%28%23b%29%22%3E%0A%3Cellipse%20cx%3D%22300%22%20cy%3D%22234%22%20rx%3D%22151%22%20ry%3D%22146%22%2F%3E%0A%3Cellipse%20cx%3D%22691%22%20cy%3D%22444%22%20rx%3D%22261%22%20ry%3D%22249%22%2F%3E%0A%3Cellipse%20cx%3D%221118%22%20cy%3D%22474%22%20rx%3D%22144%22%20ry%3D%22139%22%2F%3E%0A%3Cellipse%20cx%3D%22507%22%20cy%3D%22764%22%20rx%3D%22146%22%20ry%3D%22151%22%2F%3E%0A%3Cpath%20d%3D%22M395%20318%20L431%20310%20L477%20331%20L505%20352%20L481%20380%20L446%20376%20L413%20359%20L387%20344%20Z%22%2F%3E%0A%3Cpath%20d%3D%22M924%20407%20L958%20421%20L989%20433%20L1015%20454%20L995%20486%20L968%20491%20L942%20474%20L920%20460%20Z%22%2F%3E%0A%3Cpath%20d%3D%22M578%20611%20L606%20625%20L607%20653%20L585%20681%20L562%20706%20L531%20695%20L530%20666%20L549%20639%20Z%22%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  filter:
-    drop-shadow(0 14px 38px rgba(16, 147, 255, .10))
-    drop-shadow(0 0 22px rgba(77, 238, 197, .04));
-}
-
-.orbBrand {
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  gap: 0;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-/* Alte DOM-Logos/Texte unsichtbar lassen.
-   Die vier separaten integrierten Logo-Assets werden per ::before gerendert. */
-.orbBrand > img,
-.orbBrand > span {
-  display: none !important;
-}
-
-.orbBrand::before {
+.heroArtwork { aspect-ratio: 1448 / 1086; }
+.heroArtwork > div { height: 100%; }
+.orb { position: absolute; border-radius: 50%; isolation: isolate; }
+.orbLogo { object-fit: contain; opacity: .94; }
+.studioOrb { left: 30.04%; top: 17.31%; width: 37.57%; height: 48.99%; --float-time: 8s; }
+.noxaOrb { left: 10.08%; top: 8.01%; width: 22.10%; height: 28.45%; --float-time: 7s; --float-delay: -2s; }
+.resonOrb { left: 69.06%; top: 30.66%; width: 21.48%; height: 28.18%; --float-time: 9s; --float-delay: -4s; }
+.elixaOrb { left: 25%; top: 56.63%; width: 22.03%; height: 30.94%; --float-time: 7.6s; --float-delay: -5s; }
+.orbLink { z-index: 1; }
+.orbLink::after {
   content: "";
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-  opacity: .92;
-  filter:
-    saturate(.9)
-    contrast(.98)
-    drop-shadow(0 0 9px rgba(215, 234, 255, .12));
+  position: absolute;
+  inset: 3%;
+  border-radius: inherit;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--app-accent) 60%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--app-accent) 36%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.orbLink:is(:hover, :focus-visible)::after { opacity: 1; }
+.orbLink:active::after { opacity: .6; }
+
+@keyframes orbFloat { 50% { translate: 0 -7px; } }
+@keyframes heroLight { to { transform: translate(-2%, 4%) scale(1.08); opacity: .72; } }
+@keyframes buildingFloat { 50% { translate: 0 -4px; } }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .orb { animation: orbFloat var(--float-time) ease-in-out var(--float-delay, 0s) infinite; }
+  .orbLink:focus-visible { animation-play-state: paused; }
+  .heroGlow { animation: heroLight 10s ease-in-out infinite alternate; }
+  .buildingHeading h2 { animation: buildingFloat 7s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .orbLink::after { transition: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroTitle .gradientText {
+    background-image: linear-gradient(
+      105deg,
+      #59f6a5 0%,
+      #51cfe4 17%,
+      #679bfc 33%,
+      #b176ff 50%,
+      #679bfc 67%,
+      #51cfe4 83%,
+      #59f6a5 100%
+    );
+    background-size: 200% 100%;
+    animation: heroGradientSweep 2.4s ease-out both;
+  }
 }
 
-.studioOrb {
-  left: 48.2%;
-  top: 40.6%;
-  width: 34%;
-}
-.studioOrb::before {
-  background-image: url('/images/home/hero-logo-klex.png');
+@keyframes heroGradientSweep {
+  from { background-position: 100% 50%; }
+  to   { background-position: 0% 50%; }
 }
 
-.noxaOrb {
-  left: 20.4%;
-  top: 21.5%;
-  width: 21%;
+.heroArtwork { perspective: 950px; }
+.orb::before {
+  position: absolute;
+  z-index: 1;
+  inset: 3%;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse at var(--light-x, 50%) var(--light-y, 50%), #daeaff35, transparent 53%);
+  mix-blend-mode: screen;
+  opacity: .32;
 }
-.noxaOrb::before {
-  background-image: url('/images/home/hero-logo-noxa.png');
+.orbLink::before { opacity: .16; }
+.orbLink:is(:hover, :focus-visible)::before { opacity: .75; }
+.heroParticles {
+  position: absolute;
+  inset: 9% 0;
+  pointer-events: none;
+  opacity: .45;
+  background:
+    radial-gradient(circle at 13% 48%, #6dfccd 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 21%, #98aeff 0 1px, transparent 2px),
+    radial-gradient(circle at 89% 71%, #c29dff 0 1px, transparent 2px),
+    radial-gradient(circle at 54% 76%, #a5e1ff 0 1px, transparent 2px),
+    radial-gradient(circle at 36% 13%, #6d8dfa 0 1px, transparent 2px);
 }
+.updates { grid-column: 2 / -1; color: var(--home-muted); font-size: .9rem; }
+.updates summary, .comparison summary { cursor: pointer; color: var(--home-text); font-weight: 650; }
+.updates p { margin: 10px 0; line-height: 1.6; }
+.updates ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 10px 0 0; padding: 0; }
+.updates a { display: inline-flex; min-height: 44px; align-items: center; padding-inline: 12px; border: 1px solid var(--home-line); border-radius: 10px; }
+.updates a:hover { border-color: var(--home-mint); }
+.updates summary:focus-visible, .comparison summary:focus-visible { outline: 2px solid var(--home-mint); outline-offset: 4px; }
+.footerInner { grid-template-columns: auto 1fr auto; }
+.footerLegal { grid-column: 1 / -1; max-width: none; }
+@media (max-width: 760px) {
+  .footerInner { grid-template-columns: 1fr; }
+  .updates { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .heroParticles { animation: particleDrift 13s ease-in-out infinite alternate; }
+  .orb::before { transition: opacity .32s ease; }
+  .status > span { animation: statusPulse 3s ease-in-out infinite; }
+  .cardLink svg, .buildingLink svg { transition: translate .22s ease; }
+  .appCard:is(:hover, :focus-visible) .cardLink svg,
+  .buildingItem:is(:hover, :focus-visible) .buildingLink svg { translate: 4px 0; }
+  .orbLink:is(:hover, :focus-visible) { animation-play-state: paused; }
+}
+@keyframes particleDrift { to { translate: 10px -12px; opacity: .2; } }
+@keyframes statusPulse { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--app-accent) 24%, transparent); } }
 
-.resonOrb {
-  left: 77.4%;
-  top: 43.6%;
-  width: 20%;
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+    .appCard { view-timeline-name: --app-card; }
+    .cardPhoto {
+      mask-image: linear-gradient(165deg, #000 0 62%, #0005 82%);
+      mask-size: 160% 180%;
+      animation: imageEdge .6s linear both;
+      animation-timeline: --app-card;
+      animation-range: entry 8% entry 78%;
+    }
+    .appsSection::before {
+      position: absolute;
+      inset: 0 0 auto;
+      content: "";
+      display: block;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #53edb780, #6b8fff55, transparent);
+      animation: traceLine .5s ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+  }
 }
-.resonOrb::before {
-  background-image: url('/images/home/hero-logo-reson.png');
+@keyframes imageEdge {
+  from { mask-position: 100% 100%; scale: 1.055; }
+  to { mask-position: 0 0; scale: 1; }
 }
+@keyframes traceLine { from { opacity: .3; scale: .2 1; } }
 
-.elixaOrb {
-  left: 35%;
-  top: 70.9%;
-  width: 21%;
-}
-.elixaOrb::before {
-  background-image: url('/images/home/hero-logo-elixa.png');
-}
-/* KLEX_BUBBLE_INTEGRATION_END */
+.comparison { margin-top: 20px; border: 1px solid var(--home-line); border-radius: 14px; padding: 14px 18px; }
+.comparisonGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.comparisonGrid article { display: grid; align-content: start; justify-items: start; gap: 10px; padding: 16px; border: 1px solid color-mix(in srgb, var(--app-accent) 28%, #15242e); border-radius: 12px; background: #0c151d; }
+.comparisonGrid h3 { margin: 0; color: var(--home-text); }
+.comparisonGrid p:not(.status) { color: var(--home-muted); font-size: .9rem; line-height: 1.5; }
+.comparisonGrid a { min-height: 44px; display: inline-flex; gap: 8px; align-items: center; color: var(--home-mint); font-size: .88rem; }
+.comparisonGrid a svg { width: 18px; height: 18px; }
+@media (max-width: 760px) { .comparisonGrid { grid-template-columns: 1fr; } }

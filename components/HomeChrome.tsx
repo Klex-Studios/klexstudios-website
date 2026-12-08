@@ -1,6 +1,10 @@
+import WebsiteUpdated from "./WebsiteUpdated";
 import Image from "next/image";
 import Link from "next/link";
 
+import BackToTop from "./BackToTop";
+import ShareLink from "./ShareLink";
+import { SITE_URL } from "@/lib/metadata";
 import StudioHeader from "./StudioHeader";
 import {
   getDictionary,
@@ -63,7 +67,6 @@ function Brand({
     <Link
       className={styles.brand}
       href={routeFor(locale, "home")}
-      aria-label="Klex Studios"
     >
       <Image
         src="/logos/klex-logo.png"
@@ -74,7 +77,7 @@ function Brand({
       />
 
       <span className={styles.brandText}>
-        Klex
+        Klex{" "}
         <span>Studios</span>
       </span>
     </Link>
@@ -96,11 +99,7 @@ export function HomeHeader({
   );
 }
 
-export function HomeFooter({
-  locale,
-}: {
-  locale: Locale;
-}) {
+export function HomeFooter({ locale, page = "home" }: { locale: Locale; page?: HeaderPage }) {
   const t = getDictionary(locale);
 
   return (
@@ -126,8 +125,11 @@ export function HomeFooter({
           ))}
         </nav>
 
+        <ShareLink url={new URL(routeFor(locale, page), SITE_URL).href} german={locale === "de"} />
+
         <div className={styles.footerLegal}>
           <span>{t.footer.rights}</span>
+          {(page === "home" || page === "impressum" || page === "privacy") && <WebsiteUpdated locale={locale} withLabel />}
 
           <Link
             href={routeFor(
@@ -148,6 +150,7 @@ export function HomeFooter({
           </Link>
         </div>
       </div>
+      <BackToTop german={locale === "de"} />
     </footer>
   );
 }

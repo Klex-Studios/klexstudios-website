@@ -1,322 +1,117 @@
-import type { Metadata } from "next";
+﻿import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
-
 import ProductCaseStudy from "@/components/ProductCaseStudy";
-import {
-  getDictionary,
-  isLocale,
-  type Locale,
-} from "@/lib/i18n";
+import { getDictionary, isLocale } from "@/lib/i18n";
 
-type Props = {
-  params: Promise<{
-    locale: string;
-  }>;
-};
+type Props = { params: Promise<{ locale: string }> };
 
-async function getLocale(
-  params: Props["params"]
-): Promise<Locale> {
+async function getLocale(params: Props["params"]) {
   const { locale } = await params;
-
-  if (!isLocale(locale)) {
-    notFound();
-  }
-
+  if (!isLocale(locale)) notFound();
   return locale;
 }
 
-export async function generateMetadata({
-  params,
-}: Props): Promise<Metadata> {
-  const locale = await getLocale(params);
-  const t = getDictionary(locale).reson;
-
-  return {
-    title: "Reson | Klex Studios",
-    description: t.lead,
-    alternates: {
-      canonical: `/${locale}/reson`,
-      languages: {
-        de: "/de/reson",
-        en: "/en/reson",
-      },
-    },
-  };
+export async function generateMetadata({ params }: Props) {
+  return pageMetadata(await getLocale(params), "reson");
 }
 
-export default async function ResonPage({
-  params,
-}: Props) {
+export default async function ResonPage({ params }: Props) {
   const locale = await getLocale(params);
-  const t = getDictionary(locale).reson;
   const de = locale === "de";
+  const t = getDictionary(locale).reson;
 
   return (
-    <ProductCaseStudy
-      locale={locale}
-      config={{
-        key: "reson",
-
-        name: "Reson",
-        logo: "/logos/reson-logo.png",
-
-        accent: "#A66CFF",
-        accentRgb: "166, 108, 255",
-
-        kicker: t.kicker,
-
-        title: (
-          <>
-            {t.titleA}
-            <br />
-            {t.titleB}
-            <br />
-            {t.titleC}{" "}
-            <span>
-              {t.titleAccent}
-            </span>
-          </>
-        ),
-
-        lead: t.lead,
-
-        primaryLabel: t.primary,
-        secondaryLabel: t.secondary,
-
-        status: t.placeholderStatus,
-        build: de
-          ? "Prototyp"
-          : "Prototype",
-        platform: "Mobile",
-
-        version: de
-          ? "MVP in Entwicklung"
-          : "MVP in development",
-        updated: "02.10.2026",
-
-        snapshot: {
-          kicker: "Current Build",
-          title: de
-            ? "Was gerade wirklich gebaut wird."
-            : "What is actually being built right now.",
-          lead: de
-            ? "Reson ist nicht nur eine Idee auf einer Landingpage. Der aktuelle Fokus liegt auf Anforderungen, Architektur und dem Übergang in den ersten testbaren MVP."
-            : "Reson is not just an idea on a landing page. The current focus is requirements, architecture and the transition into the first testable MVP.",
-          current: de
-            ? "Anforderungen & Architektur"
-            : "Requirements & architecture",
-          done: de
-            ? [
-                "Kernproblem und Produktthese definiert",
-                "MVP-Scope und zentrale Dating-Flows festgelegt",
-                "Technischer Stack für den Prototyp ausgewählt",
-              ]
-            : [
-                "Core problem and product thesis defined",
-                "MVP scope and core dating flows defined",
-                "Technical stack selected for the prototype",
-              ],
-          next: de
-            ? [
-                "Onboarding & Profile",
-                "Daily Stack und Matching",
-                "Likes, Skips und erster Usability-Test",
-              ]
-            : [
-                "Onboarding & profiles",
-                "Daily Stack and matching",
-                "Likes, skips and first usability test",
-              ],
-          note: de
-            ? "Die Screens unten zeigen die aktuelle Produkt- und UI-Richtung, nicht bereits veröffentlichte App-Screens."
-            : "The screens below show the current product and UI direction, not already released app screens.",
-        },
-
-        micro: t.micro,
-
-        features: t.features,
-
-        story: {
-          kicker: t.manifestKicker,
-
-          title: (
-            <>
-              {t.manifestTitleA}
-              <br />
-              {t.manifestTitleB}
-            </>
-          ),
-
-          text: t.manifestText,
-
-          points: [
-            {
-              title: t.bullets[0],
-              text: de
-                ? "Reson wird unabhängig entwickelt und richtet das Produktdesign konsequent auf bessere Dating-Entscheidungen aus."
-                : "Reson is developed independently and keeps the product design focused on better dating decisions.",
-            },
-            {
-              title: t.bullets[1],
-              text: de
-                ? "Datensparsamkeit, transparente Logik und sichere Nutzerflüsse gehören zum Produktkonzept."
-                : "Data minimization, transparent logic and safe user flows are part of the product concept.",
-            },
-            {
-              title: t.bullets[2],
-              text: t.experienceText,
-            },
-          ],
-        },
-
-        previews: [
+    <ProductCaseStudy locale={locale} config={{
+      key: "reson",
+      name: "Reson",
+      logo: "/logos/reson-logo.png",
+      accent: "#A66CFF",
+      accentRgb: "166, 108, 255",
+      kicker: t.kicker,
+      title: <>{t.titleA} <span>{t.titleB}</span></>,
+      lead: t.lead,
+      primaryLabel: de ? "Vorschau ansehen" : "See preview",
+      secondaryLabel: de ? "So funktioniert Reson" : "How Reson works",
+      status: de ? "In Entwicklung" : "In development",
+      build: de ? "Erste Testversion in Planung" : "Planning the first test version",
+      platform: "Mobile",
+      snapshot: {
+        kicker: de ? "Entwicklungsstand" : "Development status",
+        title: de ? "Wir planen die erste Testversion" : "We’re planning the first test version",
+        lead: de
+          ? "Wir legen fest, was in die erste Version kommt und wie wir Profile, Likes und Matches speichern."
+          : "We’re deciding what goes into the first version and how to store profiles, likes and matches.",
+        current: de ? "Testversion planen" : "Planning the test version",
+        done: de
+          ? ["Die Idee mit weniger Profilen pro Tag festgelegt", "Den Ablauf vom Profil bis zum Match geplant", "Die Werkzeuge für die erste Testversion ausgewählt"]
+          : ["Decided on a daily profile limit", "Planned the steps from profile to match", "Chose the tools for the first test version"],
+        next: de
+          ? ["Anmeldung und Profile bauen", "Profile für den Tag anzeigen und gegenseitige Likes erkennen", "Ausprobieren, wie Leute Profile liken oder überspringen"]
+          : ["Build sign-up and profiles", "Show the daily profiles and detect mutual likes", "Test how people like or pass on profiles"],
+      },
+      features: t.features,
+      story: {
+        kicker: de ? "Profile und Matches" : "Profiles and matches",
+        title: <>{t.manifestTitleA} {t.manifestTitleB}</>,
+        text: t.manifestText,
+        points: [
           {
-            label: "Daily Stack",
-            image: "/images/home/reson-date-v2.webp",
-            eyebrow: "Daily Stack",
-            title: de
-              ? "Weniger Auswahl. Bessere Entscheidungen."
-              : "Less choice. Better decisions.",
-            text: de
-              ? "Ein begrenzter Stack statt endlosem Swipen."
-              : "A limited stack instead of endless swiping.",
-            metric: de ? "Heute" : "Today",
-            chips: de
-              ? ["Werte", "Interessen", "Nähe"]
-              : ["Values", "Interests", "Distance"],
-            action: de ? "Profil ansehen" : "View profile",
-            kind: "discover",
+            title: t.bullets[0],
+            text: de ? "Du sollst etwas über dich erzählen und Fragen beantworten können. So sehen andere, was euch verbinden könnte." : "You’ll be able to write about yourself and answer questions so others can see what you might have in common.",
           },
           {
-            label: de ? "Kompatibilität" : "Compatibility",
-            eyebrow: de ? "Matching Logic" : "Matching logic",
-            title: de
-              ? "Mehr Kontext vor dem Match."
-              : "More context before the match.",
-            text: de
-              ? "Gemeinsame Werte und Signale werden sichtbar, ohne Menschen auf einen Score zu reduzieren."
-              : "Shared values and signals become visible without reducing people to a score.",
-            metric: "3",
-            metricLabel: de
-              ? "starke Überschneidungen"
-              : "strong overlaps",
-            chips: de
-              ? ["Werte", "Lifestyle", "Kommunikation"]
-              : ["Values", "Lifestyle", "Communication"],
-            action: de ? "Insights öffnen" : "Open insights",
-            kind: "insight",
+            title: t.bullets[1],
+            text: de ? "Wir wollen nur die Daten abfragen, die Reson für Profile und Matches braucht." : "We plan to collect only the data Reson needs for profiles and matches.",
           },
-          {
-            label: "Match & Chat",
-            eyebrow: de ? "Nach dem Match" : "After the match",
-            title: de
-              ? "Vom Match ins echte Gespräch."
-              : "From match to real conversation.",
-            text: de
-              ? "Klare, ruhige Chat-Flows mit Fokus auf echte Interaktion."
-              : "Clear, calm chat flows focused on real interaction.",
-            metric: "1:1",
-            metricLabel: de
-              ? "direkte Verbindung"
-              : "direct connection",
-            chips: de
-              ? ["Chat", "Privacy", "Safety"]
-              : ["Chat", "Privacy", "Safety"],
-            action: de ? "Chat öffnen" : "Open chat",
-            kind: "chat",
-          },
+          { title: t.bullets[2], text: t.experienceText },
         ],
-
-        timeline: {
-          kicker: "Development Roadmap",
-
-          title: de
-            ? "Vom Konzept zum validierten Prototyp."
-            : "From concept to validated prototype.",
-
-          lead: de
-            ? "Reson wird schrittweise entwickelt, mit Nutzern getestet und anschließend auf Datenschutz, Sicherheit und Fairness geprüft."
-            : "Reson is developed iteratively, tested with users and then reviewed for privacy, security and fairness.",
-
-          items: [
-            {
-              meta: "Okt. – Nov.",
-              title: de
-                ? "Anforderungen & Architektur"
-                : "Requirements & architecture",
-              text: de
-                ? "Zielgruppeninterviews, Testkonzept sowie Daten- und Sicherheitsarchitektur."
-                : "Target-group interviews, test concept, data architecture and security architecture.",
-              status: "current",
-            },
-            {
-              meta: "Nov. – Dez.",
-              title: de
-                ? "MVP-Entwicklung"
-                : "MVP development",
-              text: de
-                ? "Onboarding, Profile, Matching, Daily Stack sowie Likes und Skips."
-                : "Onboarding, profiles, matching, Daily Stack, likes and skips.",
-              status: "planned",
-            },
-            {
-              meta: "Jan.",
-              title: de
-                ? "Erster Usability-Test"
-                : "First usability test",
-              text: de
-                ? "Zwischenstand testen und reale Nutzungsmuster beobachten."
-                : "Test the intermediate prototype and observe real usage patterns.",
-              status: "planned",
-            },
-            {
-              meta: "Jan. – Feb.",
-              title: de
-                ? "Iteration & Reviews"
-                : "Iteration & reviews",
-              text: de
-                ? "Fairness-, Datenschutz- und Security-Review sowie zweiter Testzyklus."
-                : "Fairness, privacy and security review followed by a second testing cycle.",
-              status: "planned",
-            },
-            {
-              meta: de ? "März" : "March",
-              title: de
-                ? "Stabilisierung & Demo"
-                : "Stabilization & demo",
-              text: de
-                ? "Ergebnisse auswerten, Prototyp stabilisieren und final präsentieren."
-                : "Evaluate results, stabilize the prototype and prepare the final demonstration.",
-              status: "planned",
-            },
-          ],
+      },
+      heroMedia: {
+        src: "/images/home/reson-date-v2.webp",
+        alt: "",
+        badge: de ? "Bild zur App-Idee" : "Concept image",
+      },
+      previewTitle: de ? "Vom Profil zur ersten Nachricht" : "From a profile to the first message",
+      previewLead: de ? "Lies Maras Beispielprofil, vergleiche eure Antworten und schick eine Beispielnachricht." : "Read Mara’s sample profile, compare your answers and send a sample message.",
+      previews: [
+        {
+          view: "daily",
+          label: de ? "Profile für heute" : "Today’s profiles",
+          title: de ? "Würdest du Mara gern kennenlernen?" : "Would you like to meet Mara?",
+          text: de ? "Lies, was Mara gern sonntags macht. Dann kannst du ihr Profil liken oder weitergehen." : "Read what Mara likes to do on Sundays. Then you can like her profile or pass.",
         },
-
-        changelog: [
-          {
-            date: "02.10.2026",
-            title: de
-              ? "Produktseite als Case Study ausgebaut"
-              : "Product page expanded into a case study",
-            text: de
-              ? "Roadmap, Tech Stack, Product Preview und Entwicklungsstatus wurden in eine gemeinsame Produktdarstellung überführt."
-              : "Roadmap, tech stack, product preview and development status were brought together in a unified product presentation.",
-          },
+        {
+          view: "compatibility",
+          label: de ? "Gemeinsamkeiten" : "Common ground",
+          title: de ? "Was habt ihr gemeinsam?" : "What do you have in common?",
+          text: de ? "Ihr habt dieselbe Frage beantwortet. Hier siehst du beide Antworten nebeneinander." : "You answered the same question. Here you can see both answers together.",
+        },
+        {
+          view: "chat",
+          label: de ? "Match und Chat" : "Match and chat",
+          title: de ? "Schreib Mara wegen des Flohmarkts" : "Ask Mara about the flea market",
+          text: de ? "Im Beispiel habt ihr euch gegenseitig ein Like gegeben. Probier aus, wie du Maras Antwort nutzen kannst, um ein Gespräch zu starten." : "In this example, you both liked each other. Try using Mara’s answer to start a conversation.",
+        },
+      ],
+      timeline: {
+        kicker: de ? "Entwicklung" : "Development",
+        title: de ? "Von der Idee zur ersten Testversion" : "From idea to first test version",
+        lead: de ? "Wir bauen zuerst Profile, Likes und Matches. Danach testen wir mit Nutzern, wie gut der Ablauf funktioniert." : "We’ll build profiles, likes and matches first. Then we’ll test how well they work with users.",
+        items: [
+          { meta: de ? "Okt. – Nov." : "Oct. – Nov.", title: de ? "Die App planen" : "Plan the app", text: de ? "Mit Leuten aus der Zielgruppe sprechen und planen, wie wir die App testen und Daten schützen." : "Talk to people the app is for and plan how to test it and protect their data.", status: "current" },
+          { meta: de ? "Nov. – Dez." : "Nov. – Dec.", title: de ? "Erste Testversion bauen" : "Build the first test version", text: de ? "Anmeldung und Profile bauen. Nutzer sollen die Profile für heute ansehen, liken oder überspringen können." : "Build sign-up and profiles. Users should be able to see their daily suggestions, like them or pass.", status: "planned" },
+          { meta: "Jan.", title: de ? "Erster Test mit Nutzern" : "First test with users", text: de ? "Beobachten, wie Nutzer die App bedienen und wo sie hängen bleiben." : "See how people use the app and where they get stuck.", status: "planned" },
+          { meta: de ? "Jan. – Feb." : "Jan. – Feb.", title: de ? "Verbessern und erneut testen" : "Improve and test again", text: de ? "Datenschutz, Sicherheit und den Ablauf für beide Seiten prüfen. Danach erneut testen." : "Review privacy, security and how it works for both people. Then test again.", status: "planned" },
+          { meta: de ? "März" : "March", title: de ? "Fehler beheben und App zeigen" : "Fix issues and show the app", text: de ? "Rückmeldungen auswerten, Fehler beheben und die App vorstellen." : "Review feedback, fix issues and show the app.", status: "planned" },
         ],
-
-        techStack: [
-          "React Native",
-          "Expo",
-          "Supabase",
-          "Matching Logic",
-          "Product Design",
-        ],
-
-        techNote: de
-          ? "Mobile-App-Prototyp mit React Native/Expo und Supabase als Backend-Basis."
-          : "Mobile app prototype built with React Native/Expo and Supabase as the backend foundation.",
-      }}
-    />
+      },
+      changelog: [{
+        date: "02.10.2026",
+        title: de ? "Produktseite erweitert" : "Product page expanded",
+        text: de ? "Die Seite zeigt jetzt die App-Vorschau und den Stand der Entwicklung." : "The page now shows the app preview and how far development has got.",
+      }],
+      techStack: ["React Native", "Expo", "Supabase"],
+      techNote: de ? "Für die App verwenden wir React Native und Expo. Profildaten sollen in Supabase gespeichert werden." : "We use React Native and Expo for the app. We plan to store profile data in Supabase.",
+    }} />
   );
 }

@@ -1,3 +1,4 @@
+import ReleaseUpdates from "@/components/ReleaseUpdates";
 import Image from "next/image";
 
 import Link from "next/link";
@@ -15,6 +16,8 @@ import { HomeHeader, HomeFooter } from "@/components/HomeChrome";
 import FaqList from "@/components/FaqList";
 
 import PageEffects from "@/components/PageEffects";
+
+
 
 
 
@@ -37,6 +40,7 @@ import { pageMetadata } from "@/lib/metadata";
 import styles from "./home.module.css";
 
 import effects from "@/components/effects.module.css";
+import HeroMotion from "@/components/HeroMotion";
 
 
 
@@ -482,7 +486,6 @@ export default async function HomePage({ params }: Props) {
 
             className={styles.heroCopy}
 
-            data-entrance="copy"
 
           >
 
@@ -499,6 +502,7 @@ export default async function HomePage({ params }: Props) {
               id="home-title"
 
               className={styles.heroTitle}
+              data-entrance="title"
 
             >
 
@@ -518,7 +522,7 @@ export default async function HomePage({ params }: Props) {
 
 
 
-            <p className={styles.heroLead}>
+            <p className={styles.heroLead} data-entrance="lead">
 
               {t.home.lead}
 
@@ -526,14 +530,14 @@ export default async function HomePage({ params }: Props) {
 
 
 
-            <div className={styles.actions}>
+            <div className={styles.actions} data-entrance="actions">
 
               <a
 
                 href="#apps"
 
                 className={styles.primary}
-
+                data-magnetic
                 data-button=""
 
               >
@@ -680,119 +684,31 @@ export default async function HomePage({ params }: Props) {
 
           </div>
 
-
-
           <div
-
             className={styles.heroVisual}
-
             data-entrance="visual"
-
-            aria-hidden="true"
-
           >
+            <div className={styles.heroGlow} aria-hidden="true" />
+            <div className={styles.heroParticles} aria-hidden="true" />
 
-            <div className={styles.heroGlow} />
-
-
-
-            <div
-
-              className={styles.heroArtwork}
-
-              data-float=""
-
-            >
-
-              <Image
-
-                src="/images/home/hero-bubbles-glass.png"
-
-                alt=""
-
-                width={1536}
-
-                height={1024}
-
-                sizes="(max-width: 760px) 100vw, 54vw"
-
-                loading="eager"
-
-                fetchPriority="high"
-
-                className={styles.heroImage}
-
-              />
-
-
-
-              <div
-
-                className={`${styles.orbBrand} ${styles.studioOrb}`}
-
-              >
-
-                <Image
-
-                  src="/logos/klex-logo2.png"
-
-                  alt=""
-
-                  width={200}
-
-                  height={200}
-
-                  sizes="(max-width: 760px) 20vw, 10vw"
-
-                />
-
-
-
+            <HeroMotion className={styles.heroArtwork}>
+              <div className={`${styles.orb} ${styles.studioOrb}`} aria-hidden="true">
+                <Image src="/images/home/hero-orb-klex.webp" alt="" fill sizes="(max-width: 760px) 36vw, 20vw" fetchPriority="high" />
+                <Image className={styles.orbLogo} src="/images/home/hero-logo-klex.png" alt="" fill sizes="(max-width: 760px) 36vw, 20vw" />
               </div>
 
-
-
-              {t.home.apps.map((app) => {
-
-                const appKey = getAppKey(app.name);
-
-
-
+              {t.home.apps.map(app => {
+                const key = getAppKey(app.name);
                 return (
-
-                  <div
-
-                    key={app.name}
-
-                    className={`${styles.orbBrand} ${styles[`${appKey}Orb`]}`}
-
-                  >
-
-                    <Image
-
-                      src={app.logo}
-
-                      alt=""
-
-                      width={80}
-
-                      height={80}
-
-                      sizes="(max-width: 760px) 11vw, 6vw"
-
-                    />
-
-
-
-                    <span>{app.name}</span>
-
-                  </div>
-
+                  <Link key={key} href={routeFor(locale, key)} aria-label={t[key].primary}
+                    className={`${styles.orb} ${styles.orbLink} ${styles[`${key}Orb`]}`}
+                    style={{ "--app-accent": app.color } as CSSProperties}>
+                    <Image src={`/images/home/hero-orb-${key}.webp`} alt="" fill sizes="(max-width: 760px) 22vw, 12vw" loading="eager" />
+                    <Image className={styles.orbLogo} src={`/images/home/hero-logo-${key}.png`} alt="" fill sizes="(max-width: 760px) 22vw, 12vw" loading="eager" />
+                  </Link>
                 );
-
               })}
-
-            </div>
+            </HeroMotion>
 
           </div>
 
@@ -884,7 +800,7 @@ export default async function HomePage({ params }: Props) {
 
             >
 
-              {t.home.apps.map((app) => {
+              {t.home.apps.map((app, index) => {
 
                 const appKey = getAppKey(app.name);
 
@@ -901,6 +817,7 @@ export default async function HomePage({ params }: Props) {
                     className={styles.appCard}
 
                     data-spotlight=""
+                    data-reveal-delay={index * 55}
 
                     style={
 
@@ -1014,6 +931,22 @@ export default async function HomePage({ params }: Props) {
 
             </div>
 
+            <details className={styles.comparison} data-disclosure>
+              <summary>{locale === "de" ? "Apps vergleichen" : "Compare apps"}</summary>
+              <div className={styles.comparisonGrid}>
+                {t.home.apps.map(app => (
+                  <article key={app.name} style={{ "--app-accent": app.color } as CSSProperties}>
+                    <h3>{app.name}</h3>
+                    <p>{app.title}</p>
+                    <p className={styles.status}><span aria-hidden="true" />{app.status}</p>
+                    <Link href={routeFor(locale, getAppKey(app.name))}>
+                      {t[getAppKey(app.name)].primary} <Icon name="arrow" />
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </details>
+
           </div>
 
         </section>
@@ -1097,6 +1030,8 @@ export default async function HomePage({ params }: Props) {
                     className={styles.buildingItem}
 
                     data-spotlight=""
+                    data-reveal-delay={index * 55}
+                    style={{ "--app-accent": app.color } as CSSProperties}
 
                   >
 
@@ -1772,7 +1707,7 @@ export default async function HomePage({ params }: Props) {
 
           <a
 
-            href="mailto:info.klexstudios@gmail.com"
+            href={"mailto:info.klexstudios@gmail.com?subject=" + encodeURIComponent(locale === "de" ? "Kontakt zu Klex Studios" : "Contact Klex Studios")}
 
             className={styles.contactButton}
 
@@ -1792,6 +1727,7 @@ export default async function HomePage({ params }: Props) {
 
           </a>
 
+          <ReleaseUpdates locale={locale} />
         </section>
 
       </main>

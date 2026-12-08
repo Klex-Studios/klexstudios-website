@@ -1,3 +1,4 @@
+import WebsiteUpdated from "./WebsiteUpdated";
 import Link from "next/link";
 import { getDictionary, type Locale, routeFor } from "@/lib/i18n";
 
@@ -15,6 +16,7 @@ export default function SiteFooter({
   return (
     <footer className={`site-footer${variant === "legal" ? " legal-footer" : ""}`}>
       <span>{t.footer.rights}</span>
+      <WebsiteUpdated locale={locale} withLabel />
 
       <div className="footer-links">
         <Link href={routeFor(locale, "impressum")}>{t.footer.imprint}</Link>

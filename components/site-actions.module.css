@@ -1,0 +1,49 @@
+.top, .share button, .share input {
+  color: #e4ecf7;
+  background: #101923;
+  border: 1px solid #ffffff38;
+  border-radius: 12px;
+}
+.top, .share button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.top {
+  position: fixed;
+  z-index: 20;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 44px;
+  box-shadow: 0 8px 25px #0007;
+}
+.top span {
+  position: absolute;
+  right: calc(100% + 8px);
+  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #14202d;
+  color: #edf3fa;
+  font-size: .75rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(4px);
+}
+.top:is(:hover, :focus-visible) span { opacity: 1; transform: none; }
+.top:focus-visible, .share :is(button,input):focus-visible { outline: 2px solid #75f9b9; outline-offset: 3px; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.share button { padding: 8px 13px; font-size: .875rem; }
+.share button:hover, .top:hover { border-color: #75f9b9; }
+.share input { min-width: 0; width: 100%; padding: 9px; }
+.share [role="status"] { color: #b6c4d6; font-size: .8rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .top { animation: topIn .22s ease-out both; }
+  .top span { transition: transform .18s, opacity .18s; }
+  .top, .share button { transition: border-color .2s, scale .2s; }
+  .top:active, .share button:active { scale: .96; }
+}
+@keyframes topIn { from { opacity: 0; translate: 0 5px; } }

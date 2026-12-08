@@ -1,5 +1,9 @@
+import "../globals.css";
+import { siteMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/lib/i18n";
+
+export const metadata = siteMetadata;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -18,5 +22,9 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  return children;
+  return (
+    <html lang={locale} data-scroll-behavior="smooth">
+      <body>{children}</body>
+    </html>
+  );
 }

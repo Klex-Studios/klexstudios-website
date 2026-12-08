@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -25,20 +26,9 @@ export async function generateMetadata({
 }: Props): Promise<Metadata> {
   const locale = await getLocale(params);
   const de = locale === "de";
-
-  return {
-    title: "Elixa | Klex Studios",
-    description: de
-      ? "Elixa ist die Partyspiel-App von Klex Studios und befindet sich aktuell im internen Google-Play-Test. Sieben Spiele, schneller Start und echte Produktscreenshots."
-      : "Elixa is the party-game app by Klex Studios and is currently in internal Google Play testing. Seven games, fast setup and real product screenshots.",
-    alternates: {
-      canonical: `/${locale}/elixa`,
-      languages: {
-        de: "/de/elixa",
-        en: "/en/elixa",
-      },
-    },
-  };
+  return pageMetadata(locale, "elixa", de
+      ? "Elixa ist eine App mit sieben Partyspielen. Wählt ein Spiel, fügt eure Namen hinzu und zieht die erste Karte. Die Android-App wird gerade intern getestet."
+      : "Elixa is an app with seven party games. Pick a game, add your names and draw the first card. The Android app is in internal testing.");
 }
 
 export default async function ElixaPage({ params }: Props) {
@@ -62,244 +52,244 @@ export default async function ElixaPage({ params }: Props) {
 
         title: (
           <>
-            {de ? "Keine Werbefallen." : "No ad traps."}
+            {de ? "Sieben Partyspiele" : "Seven party games"}
             <br />
-            <span>{de ? "Einfach spielen." : "Just play."}</span>
+            <span>{de ? "für eure Runde." : "to play together."}</span>
           </>
         ),
 
         lead: de
-          ? "Elixa ist kurz vor dem Release: Der aktuelle Android-Build läuft im internen Google-Play-Test. Sieben Partyspiele, schneller Einstieg, verschiedene Intensitäten und ein klarer Fokus auf den gemeinsamen Abend statt auf App-Ballast."
-          : "Elixa is close to release: the current Android build is running in internal Google Play testing. Seven party games, fast setup, multiple intensity levels and a clear focus on the night with friends instead of app clutter.",
+          ? "Wählt ein Spiel wie „Wer würde eher?“, „Hot Seat“ oder „Chaos“. Fügt eure Namen hinzu und zieht die erste Karte. Die Android-App wird gerade intern über Google Play getestet."
+          : "Pick a game like “Who Would Be Most Likely To?”, “Hot Seat” or “Chaos”. Add your names and draw the first card. The Android app is in internal testing through Google Play.",
 
-        primaryLabel: de ? "Screens ansehen" : "View screens",
-        secondaryLabel: de ? "Warum Elixa?" : "Why Elixa?",
+        primaryLabel: de ? "Screenshots ansehen" : "See screenshots",
+        secondaryLabel: de ? "Jetzt ausprobieren" : "Try it now",
 
         status: de ? "Interner Test" : "Internal testing",
-        build: "Release Candidate",
+        build: de ? "Testversion" : "Test version",
         platform: "Android",
         version: "v1.0.2",
-        updated: "06.10.2026",
 
         heroPreviews: [
           {
             label: de ? "Einstellungen" : "Settings",
+            caption: de ? "Helles oder dunkles Design wählen und Ton oder Vibration einstellen." : "Choose a light or dark theme and adjust sound or vibration.",
             src: `${screenRoot}/settings.png`,
             objectPosition: "center top",
           },
           {
             label: "Home",
+            caption: de ? "Eins von sieben Spielen aussuchen oder die App zufällig wählen lassen." : "Pick one of seven games or start a random round.",
             src: `${screenRoot}/home.png`,
             objectPosition: "center top",
           },
           {
-            label: de ? "Chaos" : "Chaos",
+            label: "Chaos",
+            caption: de ? "Die Karte gibt euch direkt eine neue Aufgabe." : "The card gives your group a new challenge to do right away.",
             src: `${screenRoot}/game-chaos.png`,
             objectPosition: "center top",
           },
         ],
 
         snapshot: {
-          kicker: de ? "Release Status" : "Release status",
+          kicker: de ? "Entwicklungsstand" : "Development status",
           title: de
-            ? "Der Prototyp ist vorbei. Elixa wird gerade getestet."
-            : "The prototype phase is over. Elixa is being tested now.",
+            ? "Elixa wird gerade getestet"
+            : "Elixa is being tested now",
           lead: de
-            ? "Die Kern-App steht und der aktuelle Build ist im internen Google-Play-Test. Der Fokus liegt jetzt auf echten Gerätetests, letzten Fehlern, Feinschliff und einem sauberen Übergang zum öffentlichen Release."
-            : "The core app is in place and the current build is in internal Google Play testing. The focus is now on real-device testing, final bugs, polish and a clean transition to public release.",
-          current: de ? "Internal Testing" : "Internal testing",
+            ? "Wir testen die Android-App über Google Play. Dabei prüfen wir die Spiele und Käufe auf verschiedenen Geräten und beheben Fehler."
+            : "We’re testing the Android app through Google Play. We’re checking the games and purchases on different devices and fixing bugs.",
+          current: de ? "Interner Test" : "Internal testing",
           done: de
             ? [
-                "Sieben spielbare Modi und Decks",
-                "Spieler-, Deck- und Intensitätsauswahl",
-                "Dark- und Light-Mode sowie Haptik",
-                "Google-Play-Listing und interner Testtrack",
+                "Sieben Spiele mit eigenen Karten",
+                "Spieler hinzufügen, Karten wählen und Intensität einstellen",
+                "Helles und dunkles Design sowie Vibration",
+                "Google-Play-Eintrag und interner Test eingerichtet",
               ]
             : [
-                "Seven playable modes and decks",
-                "Player, deck and intensity selection",
-                "Dark and light mode plus haptics",
-                "Google Play listing and internal test track",
+                "Seven games with their own cards",
+                "Add players, choose cards and set the intensity",
+                "Light and dark themes, plus vibration",
+                "Google Play listing and internal testing set up",
               ],
           next: de
             ? [
-                "Tester-Feedback und letzte Bugfixes",
-                "Elixa Plus und Käufe auf echten Geräten prüfen",
-                "Store-Release und Rollout vorbereiten",
+                "Rückmeldungen auswerten und Fehler beheben",
+                "Elixa Plus und Käufe auf verschiedenen Geräten testen",
+                "Die Veröffentlichung im Play Store vorbereiten",
               ]
             : [
-                "Tester feedback and final bug fixes",
-                "Validate Elixa Plus and purchases on real devices",
-                "Prepare the store release and rollout",
+                "Review feedback and fix bugs",
+                "Test Elixa Plus and purchases on different devices",
+                "Prepare to publish on Google Play",
               ],
           note: de
-            ? "Die Phone-Mockups auf dieser Seite zeigen jetzt echte Screenshots aus dem aktuellen Build — keine nachgebauten UI-Screens mehr."
-            : "The phone mockups on this page now show real screenshots from the current build — no rebuilt UI screens.",
+            ? "Die Screenshots auf dieser Seite stammen aus der Android-Testversion."
+            : "The screenshots on this page are from the Android test version.",
         },
-
-        micro: de
-          ? ["Internal Testing", "7 Spiele", "Release Candidate"]
-          : ["Internal testing", "7 games", "Release candidate"],
 
         features: de
           ? [
               {
                 icon: "07",
                 title: "Sieben Spiele",
-                text: "Von Wahrheit oder Trinken über Hot Seat bis Chaos: verschiedene Modi für unterschiedliche Gruppen und Abende.",
+                text: "In „Wer würde eher?“ stimmt ihr über eine Person ab. In „Chaos“ bekommt ihr Aufgaben, die ihr sofort ausführt.",
               },
               {
                 icon: "↯",
-                title: "Direkt im Spiel",
-                text: "Spiel auswählen, Spieler hinzufügen und loslegen. Die App soll den Abend nicht ausbremsen.",
+                title: "So startet ihr eine Runde",
+                text: "Wählt ein Spiel, tippt eure Namen ein und lest die erste Karte laut vor.",
               },
               {
                 icon: "◎",
-                title: "Für eure Runde",
-                text: "Decks, Spieler und Intensität lassen sich passend zur Gruppe auswählen und jederzeit anpassen.",
+                title: "Intensität einstellen",
+                text: "Wählt, wie persönlich die Fragen werden sollen. Ihr könnt auch Spieler oder Karten wechseln.",
               },
               {
                 icon: "✦",
-                title: "Sauber statt nervig",
-                text: "Klare Oberfläche, haptisches Feedback und ein Spielfluss ohne ständige Unterbrechungen.",
+                title: "Ton und Vibration",
+                text: "In den Einstellungen könnt ihr Ton und Vibration anpassen.",
               },
             ]
           : [
               {
                 icon: "07",
                 title: "Seven games",
-                text: "From Truth or Drink and Hot Seat to Chaos: different modes for different groups and nights.",
+                text: "In “Who Would Be Most Likely To?” you vote for a person. In “Chaos” you get challenges to do right away.",
               },
               {
                 icon: "↯",
-                title: "Straight into the game",
-                text: "Pick a game, add players and start. The app should never slow down the night.",
+                title: "Start a round",
+                text: "Pick a game, enter your names and read the first card aloud.",
               },
               {
                 icon: "◎",
-                title: "Built for your group",
-                text: "Decks, players and intensity can be matched to the group and adjusted whenever needed.",
+                title: "Set the intensity",
+                text: "Choose how personal the questions should get. You can also change the players or the cards.",
               },
               {
                 icon: "✦",
-                title: "Clean, not annoying",
-                text: "A clear interface, haptic feedback and a game flow without constant interruptions.",
+                title: "Sound and vibration",
+                text: "Adjust sound and vibration in settings.",
               },
             ],
 
         previews: [
           {
-            label: de ? "Wer würde eher" : "Who would rather",
+            label: de ? "Wer würde eher" : "Most likely to",
+            caption: de ? "Eine Frage vorlesen und gemeinsam abstimmen." : "Read a question and vote together.",
             src: `${screenRoot}/game-question.png`,
             objectPosition: "center top",
           },
           {
             label: de ? "Spieler" : "Players",
+            caption: de ? "Die Gruppe vor der ersten Karte zur Runde hinzufügen." : "Add your group before drawing the first card.",
             src: `${screenRoot}/players.png`,
             objectPosition: "center top",
           },
         ],
 
-        previewKicker: de ? "Echter Build" : "Real build",
-        previewTitle: de ? "Elixa direkt aus der App." : "Elixa straight from the app.",
+        previewKicker: de ? "Android-Testversion" : "Android test version",
+        previewTitle: de ? "Screenshots aus Elixa" : "Elixa screenshots",
         previewLead: de
-          ? "Keine nachgebauten Konzept-Screens: Die animierten Phone-Mockups zeigen echte Screenshots aus dem aktuellen internen Test-Build."
-          : "No rebuilt concept screens: the animated phone mockups show real screenshots from the current internal test build.",
+          ? "Wische durch die Screenshots aus dem Android-Testversion. Im Vollbild kannst du die Details vergrößern."
+          : "Swipe through screenshots from the Android test version. Open one full size to zoom in.",
 
         story: {
           kicker: de ? "Warum Elixa existiert" : "Why Elixa exists",
           title: (
             <>
-              {de ? "Der Abend gehört" : "The night belongs"}
+              {de ? "So spielt ihr" : "How to play"}
               <br />
-              {de ? "eurer Runde." : "to your group."}
+              {de ? "mit Elixa" : "with Elixa"}
             </>
           ),
           text: de
-            ? "Viele Partyspiel-Apps fühlen sich wie Werbeflächen mit ein paar Fragen dazwischen an. Elixa dreht das um: Die App soll schnell aus dem Weg gehen, gute Spielmomente erzeugen und sich so anfühlen, als wäre sie für die Gruppe gebaut — nicht gegen sie."
-            : "Many party-game apps feel like ad space with a few questions in between. Elixa flips that around: the app should get out of the way quickly, create good game moments and feel like it was built for the group — not against it.",
+            ? "Ihr braucht ein Handy für die Runde. Eine Person liest die Karte vor. Je nach Spiel antwortet ihr, stimmt ab oder macht gemeinsam eine Aufgabe."
+            : "You need one phone for the group. One person reads the card aloud. Depending on the game, you answer, vote or do a challenge together.",
           points: de
             ? [
                 {
-                  title: "Schneller Start",
-                  text: "Weniger Menüs und Entscheidungen, bevor die erste Runde überhaupt beginnt.",
+                  title: "Ein Spiel aussuchen",
+                  text: "Wenn ihr euch nicht entscheiden könnt, lasst Elixa ein Spiel auswählen.",
                 },
                 {
-                  title: "Mehr Abwechslung",
-                  text: "Unterschiedliche Spiele statt immer derselben Kartenlogik mit neuem Namen.",
+                  title: "Hot Seat ausprobieren",
+                  text: "Bei Hot Seat steht eine Person im Mittelpunkt der Runde.",
                 },
                 {
-                  title: "Passend zur Gruppe",
-                  text: "Von locker bis persönlicher, ohne jede Runde gleich eskalieren zu lassen.",
+                  title: "Fragen auswählen",
+                  text: "Für Gruppen, die sich gerade kennenlernen, könnt ihr mit leichteren Fragen anfangen.",
                 },
                 {
-                  title: "Echtes Produkt",
-                  text: "Die Phone-Mockups zeigen echte Screenshots direkt aus dem aktuellen Build.",
+                  title: "Im Browser ausprobieren",
+                  text: "Die Beispielkarten für „Wer würde eher?“ und „Chaos“ könnt ihr oben spielen.",
                 },
               ]
             : [
                 {
-                  title: "Fast setup",
-                  text: "Fewer menus and decisions before the first round even starts.",
+                  title: "Pick a game",
+                  text: "If you can’t decide, let Elixa pick a game for you.",
                 },
                 {
-                  title: "More variety",
-                  text: "Different games instead of the same card mechanic with a different name.",
+                  title: "Try Hot Seat",
+                  text: "Hot Seat puts one person in the middle of the round.",
                 },
                 {
-                  title: "Fits the group",
-                  text: "From casual to more personal without forcing every round to escalate.",
+                  title: "Choose the questions",
+                  text: "Start with lighter questions if your group is still getting to know each other.",
                 },
                 {
-                  title: "A real product",
-                  text: "The phone mockups show real screenshots directly from the current build.",
+                  title: "Try it in your browser",
+                  text: "You can play sample cards from “Who Would Be Most Likely To?” and “Chaos” above.",
                 },
               ],
         },
 
         timeline: {
-          kicker: "Development",
+          kicker: de ? "Entwicklung" : "Development",
           title: de
-            ? "Vom Spielkonzept zum Store-Release."
-            : "From game concept to store release.",
+            ? "Was bis zur Veröffentlichung fehlt"
+            : "What’s left before release",
           lead: de
-            ? "Elixa ist nicht mehr in der reinen Prototypenphase. Die App befindet sich im Release-Prozess und wird aktuell im internen Google-Play-Test geprüft."
-            : "Elixa is no longer in a pure prototype phase. The app is in the release process and is currently being validated through internal Google Play testing.",
+            ? "Wir testen die App intern. Wenn die Tests abgeschlossen sind, wollen wir Elixa im Play Store veröffentlichen."
+            : "We’re testing the app internally. Once testing is complete, we plan to publish Elixa on Google Play.",
           items: [
             {
               title: de ? "Produktidee" : "Product concept",
               text: de
-                ? "Positionierung, Spielprinzip und grundlegende Experience definieren."
-                : "Define positioning, game concept and the core experience.",
+                ? "Auswählen, welche Partyspiele in die App kommen und wie man sie spielt."
+                : "Choose which party games to include and how to play them.",
               status: "done",
             },
             {
-              title: de ? "Core-App" : "Core app",
+              title: de ? "Spiele und Einstellungen" : "Games and settings",
               text: de
-                ? "Spiele, Spielerlogik, Decks, Settings und zentrale App-Flows umsetzen."
-                : "Implement games, player logic, decks, settings and core app flows.",
+                ? "Spiele, Karten, Spielerliste und Einstellungen umsetzen."
+                : "Build the games, cards, player list and settings.",
               status: "done",
             },
             {
-              title: de ? "Store & Release Setup" : "Store & release setup",
+              title: de ? "Play Store vorbereiten" : "Set up Google Play",
               text: de
-                ? "Play-Store-Eintrag, Release-Build und Monetarisierung für Tests vorbereiten."
-                : "Prepare the Play Store listing, release build and monetization for testing.",
+                ? "Den Play-Store-Eintrag, die Android-Testversion und die Käufe für den Test vorbereiten."
+                : "Prepare the Google Play listing, Android test version and purchases for testing.",
               status: "done",
             },
             {
               meta: de ? "Aktuell" : "Current",
-              title: "Internal Testing",
+              title: de ? "Interner Test" : "Internal testing",
               text: de
-                ? "Build auf echten Geräten testen, Käufe prüfen, Fehler finden und letzte Details polieren."
-                : "Test the build on real devices, validate purchases, find bugs and polish the final details.",
+                ? "Die Spiele und Käufe auf verschiedenen Geräten testen und Fehler beheben."
+                : "Test the games and purchases on different devices and fix bugs.",
               status: "current",
             },
             {
-              title: de ? "Öffentlicher Release" : "Public release",
+              title: de ? "Im Play Store veröffentlichen" : "Publish on Google Play",
               text: de
-                ? "Nach bestandenem Test in den regulären Google-Play-Rollout wechseln."
-                : "Move into the regular Google Play rollout after the testing phase is complete.",
+                ? "Die App nach Abschluss der Tests im Play Store anbieten."
+                : "Make the app available on Google Play once testing is complete.",
               status: "planned",
             },
           ],
@@ -310,16 +300,16 @@ export default async function ElixaPage({ params }: Props) {
             date: "06.10.2026",
             title: de ? "Interner Google-Play-Test" : "Internal Google Play testing",
             text: de
-              ? "Elixa befindet sich jetzt im internen Test. Die Website zeigt ab sofort den Release-Status und echte App-Screens direkt in den animierten Phone-Mockups."
-              : "Elixa is now in internal testing. The website now shows the release status and real app screens directly inside the animated phone mockups.",
+              ? "Der interne Test über Google Play hat begonnen. Auf dieser Seite siehst du Screenshots aus der Testversion."
+              : "Internal testing through Google Play has started. This page shows screenshots from the test version.",
           },
         ],
 
         techStack: ["React Native", "Expo", "TypeScript", "RevenueCat", "Google Play"],
 
         techNote: de
-          ? "Mobile-App mit Expo/React Native. Für den Release werden die Android-Distribution über Google Play und die Plus-Käufe über RevenueCat getestet."
-          : "Mobile app built with Expo and React Native. For release, Android distribution through Google Play and Plus purchases through RevenueCat are being tested.",
+          ? "Elixa ist mit React Native und Expo gebaut. Wir testen die Android-App über Google Play und die Plus-Käufe über RevenueCat."
+          : "Elixa is built with React Native and Expo. We’re testing the Android app through Google Play and Plus purchases through RevenueCat.",
       }}
     />
   );
