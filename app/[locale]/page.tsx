@@ -40,7 +40,8 @@ import { pageMetadata } from "@/lib/metadata";
 import styles from "./home.module.css";
 
 import effects from "@/components/effects.module.css";
-import HeroMotion from "@/components/HeroMotion";
+import KlexUniverse from "@/components/KlexUniverse";
+import KlexNetwork from "@/components/KlexNetwork";
 
 
 
@@ -688,27 +689,7 @@ export default async function HomePage({ params }: Props) {
             className={styles.heroVisual}
             data-entrance="visual"
           >
-            <div className={styles.heroGlow} aria-hidden="true" />
-            <div className={styles.heroParticles} aria-hidden="true" />
-
-            <HeroMotion className={styles.heroArtwork}>
-              <div className={`${styles.orb} ${styles.studioOrb}`} aria-hidden="true">
-                <Image src="/images/home/hero-orb-klex.webp" alt="" fill sizes="(max-width: 760px) 36vw, 20vw" fetchPriority="high" />
-                <Image className={styles.orbLogo} src="/images/home/hero-logo-klex.png" alt="" fill sizes="(max-width: 760px) 36vw, 20vw" />
-              </div>
-
-              {t.home.apps.map(app => {
-                const key = getAppKey(app.name);
-                return (
-                  <Link key={key} href={routeFor(locale, key)} aria-label={t[key].primary}
-                    className={`${styles.orb} ${styles.orbLink} ${styles[`${key}Orb`]}`}
-                    style={{ "--app-accent": app.color } as CSSProperties}>
-                    <Image src={`/images/home/hero-orb-${key}.webp`} alt="" fill sizes="(max-width: 760px) 22vw, 12vw" loading="eager" />
-                    <Image className={styles.orbLogo} src={`/images/home/hero-logo-${key}.png`} alt="" fill sizes="(max-width: 760px) 22vw, 12vw" loading="eager" />
-                  </Link>
-                );
-              })}
-            </HeroMotion>
+            <KlexUniverse locale={locale} className={styles.heroArtwork} />
 
           </div>
 
@@ -1588,6 +1569,8 @@ export default async function HomePage({ params }: Props) {
         ========================================================= */}
 
 
+
+        <KlexNetwork locale={locale} />
 
         <section
 

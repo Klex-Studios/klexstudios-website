@@ -1,0 +1,262 @@
+.universe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  isolation: isolate;
+  perspective: 1000px;
+  container-type: inline-size;
+}
+.haze {
+  position: absolute;
+  inset: 3%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 29% 27%, #4167ff1e, transparent 37%),
+    radial-gradient(ellipse at 76% 38%, #9764ff22, transparent 36%),
+    radial-gradient(ellipse at 34% 76%, #18eea21b, transparent 38%),
+    radial-gradient(ellipse at 51% 47%, #416a9630, transparent 60%);
+  filter: blur(15px);
+}
+.scene, .camera, .orbits { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene { transform-style: preserve-3d; }
+
+.orbits { pointer-events: none; overflow: visible; }
+.orbitDot { filter: drop-shadow(0 0 5px #bdeaff); }
+.core {
+  position: absolute;
+  left: 51.25%;
+  top: 48%;
+  width: 43.5%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.coreHalo {
+  position: absolute;
+  inset: -5%;
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, #70f8d360, #43c4ff08 22%, #6f7cff62 42%, #ad75ff73 65%, #64b9ff10 85%, #70f8d360);
+  mask-image: radial-gradient(circle, transparent 55%, #000 62%, transparent 72%);
+  filter: blur(4px);
+}
+.coreSurface, .worldSurface { position: absolute; inset: 0; display: grid; place-items: center; }
+.coreSurface { filter: drop-shadow(0 0 20px #7192ff23); }
+.coreMark {
+  position: relative;
+  width: 42%;
+  height: auto;
+  filter: drop-shadow(0 0 12px #80c4ff77);
+}
+.coreLabel {
+  position: absolute;
+  top: 76%;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-size: clamp(7px, 1.5cqw, 12px);
+  letter-spacing: .24em;
+  font-weight: 750;
+  color: #e8f4ff;
+  text-shadow: 0 0 12px #89b5ed;
+}
+.coreLabel span { color: #a7bdd4; font-weight: 500; }
+.world {
+  position: absolute;
+  z-index: 3;
+  width: 24%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  color: #edf3fa;
+  text-decoration: none;
+  border-radius: 50%;
+  outline-offset: 3px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: filter .25s, opacity .25s;
+}
+.noxa { left: 20%; top: 25%; --accent: #85a9ff; --glow: #507bff; --delay: -2s; }
+.reson { left: 81%; top: 35%; --accent: #d3a6ff; --glow: #a45bff; --delay: -4s; }
+.elixa { left: 31%; top: 74%; --accent: #91ffc4; --glow: #2bed89; --delay: -6s; }
+.worldSurface {
+  border-radius: 50%;
+  filter: drop-shadow(0 0 13px color-mix(in srgb, var(--glow) 34%, transparent));
+  transition: scale .35s cubic-bezier(.16,1,.3,1), filter .3s;
+}
+.worldMark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 44%;
+  height: 48%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--glow) 70%, transparent));
+}
+.elixa .worldMark { width: 34%; height: 53%; }
+.worldRing {
+  position: absolute;
+  inset: -4%;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 50%;
+  opacity: .6;
+  transition: opacity .3s, scale .3s;
+}
+.worldRing::after {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.worldLabel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: .45em;
+  align-items: center;
+  font-size: clamp(11px, 2.5cqw, 19px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  color: #f5f8ff;
+}
+.worldNumber { color: var(--accent); font-family: monospace; font-size: .64em; letter-spacing: .03em; }
+.arrow { color: var(--accent); width: .84em; height: .84em; flex: none; transition: translate .25s; }
+.worldDescription {
+  position: absolute;
+  top: 118%;
+  left: 50%;
+  translate: -50% 0;
+  font-size: clamp(9px, 1.52cqw, 12px);
+  white-space: nowrap;
+  letter-spacing: .015em;
+  color: #b7c8da;
+}
+.world:hover, .world:focus-visible { z-index: 4; }
+.world:is(:hover, :focus-visible) .worldSurface { scale: 1.09; filter: drop-shadow(0 0 24px color-mix(in srgb, var(--glow) 66%, transparent)); }
+.world:is(:hover, :focus-visible) .worldRing { opacity: 1; scale: 1.05; }
+.world:is(:hover, :focus-visible) .arrow { translate: 2px -2px; }
+.world:focus-visible { outline: 2px solid var(--accent); }
+.universe[data-active] .world:not(:is(:hover, :focus-visible)) { opacity: .78; }
+/* Keep the resting universe unchanged; the flight is rendered outside it. */
+.universe[data-entering] .world[data-selected="true"] .worldSurface { visibility: hidden; }
+.universe[data-entering] .world[data-selected="true"] .worldLabel,
+.universe[data-entering] .world[data-selected="true"] .worldDescription {
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+
+/* A viewport-space portal never inherits the hero's clipping or transforms. */
+.flightOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  isolation: isolate;
+  pointer-events: auto;
+  overflow: hidden;
+  touch-action: none;
+  --flight-time: 1100ms;
+}
+.flightBackdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--portal-glow) 15%, var(--portal-end)), var(--portal-end) 76%);
+  animation: flightBackdrop var(--flight-time) ease both;
+}
+.flightPlanet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  border-radius: 50%;
+  will-change: transform;
+  transform-origin: center;
+  animation: flightPlanet var(--flight-time) cubic-bezier(.36,.03,.2,1) both;
+}
+.flightAura {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 39%, color-mix(in srgb, var(--portal-glow) 32%, transparent) 55%, transparent 72%);
+}
+.flightTexture {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image: var(--orb-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.flightMark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--mark-w);
+  height: var(--mark-h);
+  background: var(--mark-image) center / contain no-repeat;
+  animation: flightMark var(--flight-time) ease both;
+}
+.flightDissolve {
+  position: absolute;
+  inset: 0;
+  background: var(--portal-end);
+  animation: flightDissolve var(--flight-time) ease-in-out both;
+}
+@keyframes flightPlanet {
+  0% { transform: translate3d(var(--from-x), var(--from-y), 0) scale(1); }
+  48% { transform: translate3d(var(--to-x), var(--to-y), 0) scale(2.35); }
+  100% { transform: translate3d(var(--to-x), var(--to-y), 0) scale(var(--end-scale)); }
+}
+@keyframes flightBackdrop {
+  0%, 4% { opacity: 0; }
+  48% { opacity: .81; }
+  77%, 100% { opacity: 1; }
+}
+@keyframes flightMark {
+  0%, 51% { opacity: 1; }
+  83%, 100% { opacity: 0; }
+}
+@keyframes flightDissolve {
+  0%, 61% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.legend {
+  position: absolute;
+  bottom: 1.2%;
+  left: 59%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  translate: -50% 0;
+  color: #91a7bb;
+  font: 600 clamp(7px, 1.35cqw, 10px)/1.5 monospace;
+  letter-spacing: .24em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.legendLine { width: 18px; height: 1px; background: linear-gradient(90deg, transparent, #9fb6d8); }
+.legendLine:last-child { transform: rotate(180deg); }
+@keyframes worldBreath { 50% { translate: 0 -4px; } }
+@keyframes coreBreath { 50% { opacity: .60; } }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .worldSurface { animation: worldBreath 8s ease-in-out var(--delay) infinite; }
+  .world:is(:hover, :focus-visible) .worldSurface { animation-play-state: paused; }
+  .coreHalo { animation: coreBreath 8s ease-in-out infinite; }
+}
+@media (max-width: 760px) {
+  .universe { perspective: 650px; }
+  .legend { bottom: 0; }
+}
+@media (max-width: 420px) { .legend { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .orbitDot { display: none; }
+  .world, .worldSurface, .worldRing, .arrow, .camera { transition: none; }
+  .world:is(:hover, :focus-visible) .worldSurface { scale: 1; }
+  .flightOverlay { display: none; }
+}

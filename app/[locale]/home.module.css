@@ -73,7 +73,6 @@
 .secondary:hover, .contactButton:hover { border-color: var(--home-mint); }
 .primary svg, .secondary svg, .textLink svg, .cardLink svg { width: 20px; height: 20px; flex-shrink: 0; }
 .heroVisual { position: relative; min-width: 0; align-self: stretch; display: grid; align-items: center; }
-.heroGlow { position: absolute; inset: 6% -8%; background: radial-gradient(ellipse at 30% 30%, rgba(39, 228, 154, .12), transparent 50%), radial-gradient(ellipse at 80% 65%, rgba(70, 90, 255, .2), transparent 52%), radial-gradient(ellipse at 45% 83%, rgba(160, 76, 255, .12), transparent 50%); filter: blur(20px); pointer-events: none; }
 .heroArtwork { position: relative; width: 108%; margin-left: -8%; }
 .purpose { margin-top: 28px; }
 .content .purposeLabel { margin-bottom: 9px; color: #97a6ba; font-size: 10px; line-height: 1.5; letter-spacing: .16em; text-transform: uppercase; }
@@ -570,38 +569,10 @@
 }
 
 .heroArtwork { aspect-ratio: 1448 / 1086; }
-.heroArtwork > div { height: 100%; }
-.orb { position: absolute; border-radius: 50%; isolation: isolate; }
-.orbLogo { object-fit: contain; opacity: .94; }
-.studioOrb { left: 30.04%; top: 17.31%; width: 37.57%; height: 48.99%; --float-time: 8s; }
-.noxaOrb { left: 10.08%; top: 8.01%; width: 22.10%; height: 28.45%; --float-time: 7s; --float-delay: -2s; }
-.resonOrb { left: 69.06%; top: 30.66%; width: 21.48%; height: 28.18%; --float-time: 9s; --float-delay: -4s; }
-.elixaOrb { left: 25%; top: 56.63%; width: 22.03%; height: 30.94%; --float-time: 7.6s; --float-delay: -5s; }
-.orbLink { z-index: 1; }
-.orbLink::after {
-  content: "";
-  position: absolute;
-  inset: 3%;
-  border-radius: inherit;
-  box-shadow: 0 0 40px color-mix(in srgb, var(--app-accent) 60%, transparent),
-    inset 0 0 18px color-mix(in srgb, var(--app-accent) 36%, transparent);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .25s ease;
-}
-.orbLink:is(:hover, :focus-visible)::after { opacity: 1; }
-.orbLink:active::after { opacity: .6; }
-
-@keyframes orbFloat { 50% { translate: 0 -7px; } }
-@keyframes heroLight { to { transform: translate(-2%, 4%) scale(1.08); opacity: .72; } }
 @keyframes buildingFloat { 50% { translate: 0 -4px; } }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .orb { animation: orbFloat var(--float-time) ease-in-out var(--float-delay, 0s) infinite; }
-  .orbLink:focus-visible { animation-play-state: paused; }
-  .heroGlow { animation: heroLight 10s ease-in-out infinite alternate; }
   .buildingHeading h2 { animation: buildingFloat 7s ease-in-out infinite; }
 }
-@media (prefers-reduced-motion: reduce) { .orbLink::after { transition: none; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .heroTitle .gradientText {
@@ -625,32 +596,6 @@
   to   { background-position: 0% 50%; }
 }
 
-.heroArtwork { perspective: 950px; }
-.orb::before {
-  position: absolute;
-  z-index: 1;
-  inset: 3%;
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-  background: radial-gradient(ellipse at var(--light-x, 50%) var(--light-y, 50%), #daeaff35, transparent 53%);
-  mix-blend-mode: screen;
-  opacity: .32;
-}
-.orbLink::before { opacity: .16; }
-.orbLink:is(:hover, :focus-visible)::before { opacity: .75; }
-.heroParticles {
-  position: absolute;
-  inset: 9% 0;
-  pointer-events: none;
-  opacity: .45;
-  background:
-    radial-gradient(circle at 13% 48%, #6dfccd 0 1px, transparent 2px),
-    radial-gradient(circle at 72% 21%, #98aeff 0 1px, transparent 2px),
-    radial-gradient(circle at 89% 71%, #c29dff 0 1px, transparent 2px),
-    radial-gradient(circle at 54% 76%, #a5e1ff 0 1px, transparent 2px),
-    radial-gradient(circle at 36% 13%, #6d8dfa 0 1px, transparent 2px);
-}
 .updates { grid-column: 2 / -1; color: var(--home-muted); font-size: .9rem; }
 .updates summary, .comparison summary { cursor: pointer; color: var(--home-text); font-weight: 650; }
 .updates p { margin: 10px 0; line-height: 1.6; }
@@ -665,15 +610,11 @@
   .updates { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .heroParticles { animation: particleDrift 13s ease-in-out infinite alternate; }
-  .orb::before { transition: opacity .32s ease; }
   .status > span { animation: statusPulse 3s ease-in-out infinite; }
   .cardLink svg, .buildingLink svg { transition: translate .22s ease; }
   .appCard:is(:hover, :focus-visible) .cardLink svg,
   .buildingItem:is(:hover, :focus-visible) .buildingLink svg { translate: 4px 0; }
-  .orbLink:is(:hover, :focus-visible) { animation-play-state: paused; }
 }
-@keyframes particleDrift { to { translate: 10px -12px; opacity: .2; } }
 @keyframes statusPulse { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--app-accent) 24%, transparent); } }
 
 @supports (animation-timeline: view()) {

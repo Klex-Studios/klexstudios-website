@@ -70,3 +70,34 @@
 .why .whyCopy{max-width:none}
 .whyCopy h2{font-size:clamp(35px,4.7vw,65px)}
 @media(max-width:700px){.why{grid-template-columns:1fr;padding:0 20px;margin:32px auto 55px;gap:26px}.why .whyPhoto{aspect-ratio:1.45;border-radius:16px}.whyCopy p{font-size:18px}}
+
+/* Original Elixa intensity palette: Personal (violet), Spicy (red). */
+.levels article:nth-child(2) {
+  --level-accent: #8d4dce;
+  --level-label: #bd8cff;
+  --level-tint: #1e142c;
+  --level-bg: #100b17;
+  --level-copy: #c4b8d3;
+}
+.levels article:nth-child(3) {
+  --level-accent: #d73a39;
+  --level-label: #ff7776;
+  --level-tint: #2d1011;
+  --level-bg: #16090b;
+  --level-copy: #d1b4b5;
+}
+.levels article:nth-child(2),
+.levels article:nth-child(3) {
+  background: linear-gradient(145deg, var(--level-tint), var(--level-bg));
+  border-color: color-mix(in srgb, var(--level-accent) 25%, transparent);
+}
+.levels article:nth-child(2) span,
+.levels article:nth-child(3) span { color: var(--level-label); }
+.levels article:nth-child(2) p,
+.levels article:nth-child(3) p { color: var(--level-copy); }
+.levels article:nth-child(2) .meter i,
+.levels article:nth-child(3) .meter i {
+  background: color-mix(in srgb, var(--level-accent) 20%, var(--level-bg));
+}
+.levels article:nth-child(2) .meter i[data-active="true"],
+.levels article:nth-child(3) .meter i[data-active="true"] { background: var(--level-accent); }
