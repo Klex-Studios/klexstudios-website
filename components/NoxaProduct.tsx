@@ -9,7 +9,7 @@ export default function NoxaProduct(props:ProductProps){
  return <ProductFrame {...props} className={s.page}>
   <section className={s.hero}>
    <div className={s.heroPhoto}><Image src="/images/home/noxa-friends-v2.webp" alt={de?"Freunde gemeinsam in der Stadt":"Friends out in the city together"} fill priority sizes="(max-width:850px) 100vw, 64vw"/></div>
-   <div className={s.heroCopy}><Wordmark config={config}/><span className={s.kicker}><i/>{de?"DEIN ABEND BEGINNT HIER":"YOUR NIGHT STARTS HERE"}</span><h1>{de?"Heute noch":"Any plans"}<br/><em>{de?"was vor?":"tonight?"}</em></h1><p>{de?"Noxa ist ein App-Konzept für Menschen, die Gruppen und gemeinsame Erlebnisse in ihrer Nähe finden möchten.":"Noxa is an app concept for finding groups and shared experiences nearby."}</p><a href="#discover" className={s.cta}>{de?"Einen Abend ausprobieren":"Try a night out"}<ArrowDown size={18}/></a><Status config={config}/></div>
+   <div className={s.heroCopy}><Wordmark config={config}/><span className={s.kicker}><i/>{de?"DEIN ABEND BEGINNT HIER":"YOUR NIGHT STARTS HERE"}</span><h1>{de?"Heute noch":"Any plans"}<br/><em>{de?"was vor?":"tonight?"}</em></h1><p>{de?"Noxa ist ein App-Konzept für Leute, die in ihrer Nähe jemanden zum Ausgehen suchen.":"Noxa is an app concept for finding people nearby to go out with."}</p><a href="#discover" className={s.cta}>{de?"Einen Abend ausprobieren":"Try a night out"}<ArrowDown size={18}/></a><Status config={config}/></div>
    <div className={s.heroTag}><MapPin size={20}/><span>Berlin · {de?"Beispielabend":"Sample night"}<small>{de?"FREITAG · 22:30":"FRIDAY · 10:30 PM"}</small></span></div>
   </section>
   <section data-reveal="up" className={s.discover} id="discover">

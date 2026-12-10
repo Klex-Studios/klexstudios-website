@@ -10,7 +10,6 @@
   .scope :global([data-entrance="lead"]) { animation-delay: .08s; }
   .scope :global([data-entrance="actions"]), .scope :global([data-entrance="visual"]) { animation-delay: .13s; }
 }
-.scope :global([data-orbit]) { animation: orbit 24s linear infinite; }
 .scope :global([data-spotlight]) { position: relative; transition: transform .28s, border-color .25s, box-shadow .28s; }
 .scope :global([data-spotlight])::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb, var(--app-accent, var(--product-light, #70f8bd)) 24%, transparent), transparent 65%); opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 2; }
 .scope :global([data-spotlight]:focus-visible) { box-shadow: 0 12px 45px rgba(0, 0, 0, .25); }
@@ -25,12 +24,11 @@
 }
 @keyframes reveal { from { opacity: .94; translate: 0 7px; } to { opacity: 1; translate: 0 0; } }
 @keyframes entrance { from { opacity: .45; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes atmosphere { to { transform: translate(-35px, 55px); opacity: .5; } }
 @keyframes sheen { to { left: 150%; } }
 @media (max-width: 760px) { .ambient span { animation: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .scope :global([data-reveal-state]), .scope :global([data-entrance]), .scope :global([data-orbit]), .ambient span { animation: none; opacity: 1; transform: none; }
+  .scope :global([data-reveal-state]), .scope :global([data-entrance]), .ambient span { animation: none; opacity: 1; transform: none; }
   .scope :global([data-spotlight]), .scope :global([data-button]), .scope :global([data-spotlight])::after { transition: none; }
   .scope :global([data-spotlight]:hover) { transform: none; }
   .scope :global([data-button])::after { display: none; }

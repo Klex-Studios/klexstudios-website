@@ -4,12 +4,35 @@ import { Check, Circle, Clock3 } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { HomeHeader, HomeFooter } from "./HomeChrome";
 import { routeFor, type Locale } from "@/lib/i18n";
-import type { ProductCaseStudyConfig } from "./ProductCaseStudy";
 import styles from "./ProductDesignShared.module.css";
 import PageEffects from "./PageEffects";
 import effects from "./effects.module.css";
 
-export type ProductProps = { locale: Locale; config: ProductCaseStudyConfig };
+type PhaseStatus = "done" | "current" | "planned";
+
+type ProductConfig = {
+  key: "noxa" | "reson" | "elixa";
+  name: string;
+  logo: string;
+  accent: string;
+  accentRgb: string;
+  status: string;
+  version?: string;
+  platform?: string;
+  snapshot?: { lead: string; done: readonly string[]; next: readonly string[] };
+  timeline: {
+    title: string;
+    lead: string;
+    items: readonly { title: string; text: string; meta?: string; status: PhaseStatus }[];
+  };
+  changelog?: readonly { date: string; title: string; text: string }[];
+  techStack: readonly string[];
+  techNote?: string;
+};
+
+const phaseIcons = { done: Check, current: Clock3, planned: Circle };
+
+export type ProductProps = { locale: Locale; config: ProductConfig };
 
 export function ProductFrame({ locale, config, className, children }: ProductProps & { className: string; children: ReactNode }) {
   return <div className={`${styles.frame} ${effects.scope} ${className}`} lang={locale} data-product={config.key}
@@ -21,12 +44,14 @@ export function ProductFrame({ locale, config, className, children }: ProductPro
   </div>;
 }
 
-export function Wordmark({ config }: { config: ProductCaseStudyConfig }) {
+export function Wordmark({ config }: { config: ProductConfig }) {
   return <div className={styles.mark}><Image src={config.logo} alt="" width={38} height={38}/><span>{config.name}</span></div>;
 }
 
-export function Status({ config }: { config: ProductCaseStudyConfig }) {
-  return <span className={styles.status}><i/> {config.status}{config.version && ` · ${config.version}`}{config.version && ` · ${config.platform}`}</span>;
+export function Status({ config }: { config: ProductConfig }) {
+  const { status, version, platform } = config;
+  const label = version ? [status, version, platform].filter(Boolean).join(" · ") : status;
+  return <span className={styles.status}><i aria-hidden="true" /> {label}</span>;
 }
 
 export function Development({ locale, config }: ProductProps) {
@@ -50,12 +75,12 @@ export function Development({ locale, config }: ProductProps) {
     </div>
     <ol className={styles.timeline}>
       {phases.map((item,index)=>{
-        const Icon = item.status === "done" ? Check : item.status === "current" ? Clock3 : Circle;
-        return <li key={item.title} data-state={item.status} data-reveal="up" aria-current={item.status==="current"?"step":undefined}>
+        const Icon = phaseIcons[item.status];
+        return <li key={item.title} data-state={item.status} data-reveal="up" aria-current={item.status === "current" ? "step" : undefined}>
           <div className={styles.phaseIndex}><span>PHASE {String(index+1).padStart(2,"0")}</span>{item.meta && <small>{item.meta}</small>}</div>
           <div className={styles.phaseMarker} aria-hidden="true"><Icon size={19}/></div>
           <article className={styles.phaseCard}>
-            <div className={styles.phaseTop}><span className={styles.phaseStatus}>{labels[item.status]}</span>{item.status==="current" && <span className={styles.now}>{de?"JETZT":"NOW"}</span>}</div>
+            <div className={styles.phaseTop}><span className={styles.phaseStatus}>{labels[item.status]}</span>{item.status==="current" && <span className={styles.now}>{de ? "JETZT" : "NOW"}</span>}</div>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
           </article>

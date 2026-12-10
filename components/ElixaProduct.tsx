@@ -13,8 +13,8 @@ export default function ElixaProduct(props: ProductProps) {
     <section className={s.hero}>
       <Wordmark config={config}/>
       <h1>{de ? "Sieben Spiele." : "Seven games."}<br/><em>{de ? "Ein Handy." : "One phone."}</em></h1>
-      <p className={s.lead}>{de ? "Wählt ein Spiel, fügt eure Freunde hinzu und zieht die erste Karte." : "Pick a game, add your friends and draw the first card."}</p>
-      <a className={s.cta} href="#play">{de ? "Jetzt spielen" : "Play now"} <ArrowDown size={18}/></a>
+      <p className={s.lead}>{de ? "Elixa ist eine Partyspiel-App für eure Runde. Wählt ein Spiel, gebt eure Namen ein und zieht eine Karte." : "Elixa is a party game app for your group. Pick a game, add your names and draw a card."}</p>
+      <a className={s.cta} href="#play">{de ? "Demo spielen" : "Play the demo"} <ArrowDown size={18}/></a>
       <ElixaStage german={de}/>
       <Status config={config}/>
     </section>

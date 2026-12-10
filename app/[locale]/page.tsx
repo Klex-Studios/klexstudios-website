@@ -127,14 +127,6 @@ async function getLocale(params: Props["params"]): Promise<Locale> {
 
 
 
-function getAppKey(name: string): AppKey {
-
-  return name.toLowerCase() as AppKey;
-
-}
-
-
-
 function getExtraCopy(locale: Locale) {
 
   if (locale === "de") {
@@ -783,7 +775,7 @@ export default async function HomePage({ params }: Props) {
 
               {t.home.apps.map((app, index) => {
 
-                const appKey = getAppKey(app.name);
+                const appKey = app.key;
 
 
 
@@ -920,8 +912,8 @@ export default async function HomePage({ params }: Props) {
                     <h3>{app.name}</h3>
                     <p>{app.title}</p>
                     <p className={styles.status}><span aria-hidden="true" />{app.status}</p>
-                    <Link href={routeFor(locale, getAppKey(app.name))}>
-                      {t[getAppKey(app.name)].primary} <Icon name="arrow" />
+                    <Link href={routeFor(locale, app.key)}>
+                      {t[app.key].primary} <Icon name="arrow" />
                     </Link>
                   </article>
                 ))}
@@ -990,7 +982,7 @@ export default async function HomePage({ params }: Props) {
 
               {t.home.apps.map((app, index) => {
 
-                const appKey = getAppKey(app.name);
+                const appKey = app.key;
 
 
 

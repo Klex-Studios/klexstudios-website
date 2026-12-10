@@ -12,7 +12,7 @@ export default function ResonProduct(props: ProductProps) {
         <Wordmark config={config}/>
         <p className={s.kicker}>{de?"DATING MIT WENIGER PROFILEN":"DATING WITH FEWER PROFILES"}</p>
         <h1>{de?"Weniger swipen.":"Less swiping."}<br/><em>{de?"Besser kennenlernen.":"More connection."}</em></h1>
-        <p className={s.lead}>{de?"Reson ist eine Dating-App in Entwicklung. Du bekommst eine begrenzte Anzahl an Profilen pro Tag und lernst Menschen über ihre Antworten kennen.":"Reson is a dating app in development. See a limited number of profiles each day and get to know people through their answers."}</p>
+        <p className={s.lead}>{de?"Reson ist eine Dating-App in Entwicklung. Du siehst täglich wenige Profile und lernst Menschen über ihre Antworten kennen.":"Reson is a dating app in development. See a few profiles each day and get to know people through their answers."}</p>
         <a className={s.cta} href="#experience">{de?"Lerne das Konzept kennen":"Explore the concept"}<ArrowDown size={18}/></a>
         <Status config={config}/>
       </div>

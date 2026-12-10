@@ -61,7 +61,7 @@ export default function PageEffects({ product = false }: { product?: boolean }) 
       });
     }
 
-    root.querySelectorAll<HTMLElement>("[data-spotlight], [data-tilt]").forEach(card => {
+    root.querySelectorAll<HTMLElement>("[data-spotlight]").forEach(card => {
       track(card, (x, y) => {
         card.style.setProperty("--spot-x", `${x * 100}%`);
         card.style.setProperty("--spot-y", `${y * 100}%`);

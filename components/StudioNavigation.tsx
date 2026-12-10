@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link, { useLinkStatus } from "next/link";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import styles from "./navigation.module.css";
 
 type Props = {
@@ -19,10 +19,13 @@ function LinkFeedback() {
 }
 
 export default function StudioNavigation({ locale, page, home, links, languages, labels }: Props) {
-  const header = useRef<HTMLElement>(null), menu = useRef<HTMLDetailsElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const menu = useRef<HTMLDetailsElement>(null);
+  const skipTarget = useRef<HTMLElement | null>(null);
   const id = useId();
   const reducedMotion = useReducedMotion();
-  const [open, setOpen] = useState(false), [active, setActive] = useState(page);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(page);
 
   useEffect(() => {
     let frame = 0;
@@ -75,11 +78,19 @@ export default function StudioNavigation({ locale, page, home, links, languages,
     return () => {
       document.body.style.overflow = previousOverflow;
       outside.forEach((node, i) => { node.inert = previousInert[i]; });
+      skipTarget.current?.focus({ preventScroll: true });
+      skipTarget.current = null;
       document.removeEventListener("keydown", keyboard); desktop.removeEventListener("change", resized);
     };
   }, [open]);
 
   const closeMenu = () => { if (menu.current) menu.current.open = false; };
+  function skipToMain(event: MouseEvent<HTMLAnchorElement>) {
+    if (!open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    skipTarget.current = document.getElementById("main-content");
+    closeMenu();
+  }
+
   const navLinks = (desktop = false) => links.map(item => <Link key={item.key} href={item.href} onClick={closeMenu}
     className={item.key === "contact" ? styles.contact : undefined}
     aria-current={active === item.key ? (["about", "manifesto", "contact"].includes(item.key) ? "location" : "page") : undefined}>
@@ -91,7 +102,7 @@ export default function StudioNavigation({ locale, page, home, links, languages,
   </Link>);
 
   return <header ref={header} className={styles.header} data-scrolled="false">
-    <a className={styles.skip} href="#main-content" onClick={closeMenu}>{labels.skip}</a>
+    <a className={styles.skip} href="#main-content" onClick={skipToMain}>{labels.skip}</a>
     <div className={styles.bar}>
       <Link className={styles.brand} href={home} onClick={closeMenu}>
         <Image src="/logos/klex-logo.png" alt="" width={42} height={42} sizes="42px" />

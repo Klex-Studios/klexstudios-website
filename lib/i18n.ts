@@ -96,6 +96,7 @@ export const dictionaries = {
       },
       apps: [
         {
+          key: "noxa",
           name: "Noxa",
           status: "In concepting phase",
           color: "#3B6DFF",
@@ -103,6 +104,7 @@ export const dictionaries = {
           title: "For people who want to go out, but lack the right connection.",
         },
         {
+          key: "reson",
           name: "Reson",
           status: "In development",
           color: "#A66CFF",
@@ -110,6 +112,7 @@ export const dictionaries = {
           title: "Dating without endless swiping and broken choice dynamics.",
         },
         {
+          key: "elixa",
           name: "Elixa",
           status: "Internal testing",
           color: "#38F06F",
@@ -376,6 +379,7 @@ export const dictionaries = {
       },
       apps: [
         {
+          key: "noxa",
           name: "Noxa",
           status: "Konzeptphase",
           color: "#3B6DFF",
@@ -383,6 +387,7 @@ export const dictionaries = {
           title: "Für alle, die raus wollen, aber keinen Anschluss finden.",
         },
         {
+          key: "reson",
           name: "Reson",
           status: "In Entwicklung",
           color: "#A66CFF",
@@ -390,6 +395,7 @@ export const dictionaries = {
           title: "Dating ohne endloses Swipen und kaputte Auswahl-Dynamik.",
         },
         {
+          key: "elixa",
           name: "Elixa",
           status: "Interner Test",
           color: "#38F06F",
