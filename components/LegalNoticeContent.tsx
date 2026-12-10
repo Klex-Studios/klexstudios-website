@@ -1,3 +1,4 @@
+import LegalAddress from "./LegalAddress";
 import type { Locale } from "@/lib/i18n";
 
 export default function LegalNoticeContent({ locale }: { locale: Locale }) {
@@ -7,13 +8,7 @@ export default function LegalNoticeContent({ locale }: { locale: Locale }) {
         <section>
           <h2>Angaben gemäß § 5 DDG</h2>
           <p>
-            Kimi Kempe
-            <br />
-            Schlickelder Straße 294
-            <br />
-            49479 Ibbenbüren
-            <br />
-            Deutschland
+            <LegalAddress locale="de" />
           </p>
         </section>
 
@@ -25,13 +20,7 @@ export default function LegalNoticeContent({ locale }: { locale: Locale }) {
         <section>
           <h2>Verantwortlich für den Inhalt</h2>
           <p>
-            Kimi Kempe
-            <br />
-            Schlickelder Straße 294
-            <br />
-            49479 Ibbenbüren
-            <br />
-            Deutschland
+            <LegalAddress locale="de" />
           </p>
         </section>
 
@@ -73,13 +62,7 @@ export default function LegalNoticeContent({ locale }: { locale: Locale }) {
       <section>
         <h2>Provider</h2>
         <p>
-          Kimi Kempe
-          <br />
-          Schlickelder Straße 294
-          <br />
-          49479 Ibbenbüren
-          <br />
-          Germany
+          <LegalAddress locale="en" />
         </p>
         <p>E-mail: info.klexstudios@gmail.com</p>
       </section>
@@ -89,6 +72,14 @@ export default function LegalNoticeContent({ locale }: { locale: Locale }) {
         <p>Kimi Kempe, address as stated above.</p>
       </section>
 
+      <EnglishLiabilitySections />
+    </>
+  );
+}
+
+export function EnglishLiabilitySections() {
+  return (
+    <>
       <section>
         <h2>Liability for Content</h2>
         <p>

@@ -1,3 +1,4 @@
+import { products } from "@/lib/products";
 import Image from "next/image";
 import { ArrowDown, Heart, MessageCircle, ShieldCheck } from "lucide-react";
 import { ProductFrame, Wordmark, Status, Development, type ProductProps } from "./ProductDesignShared";
@@ -16,7 +17,7 @@ export default function ResonProduct(props: ProductProps) {
         <a className={s.cta} href="#experience">{de?"Lerne das Konzept kennen":"Explore the concept"}<ArrowDown size={18}/></a>
         <Status config={config}/>
       </div>
-      <div className={s.image}><Image src="/images/home/reson-date-v2.webp" alt={de?"Zwei Menschen beim Kennenlernen":"Two people getting to know each other"} fill priority sizes="(max-width:760px) 100vw, 48vw"/><div className={s.photoNote}>{de?"Ein Moment, kein Feed.":"A moment, not a feed."}<small>{de?"Bild zur App-Idee":"Concept image"}</small></div></div>
+      <div className={s.image}><Image src={products.reson.photo} alt={de?"Zwei Menschen beim Kennenlernen":"Two people getting to know each other"} fill priority sizes="(max-width:760px) 100vw, 48vw"/><div className={s.photoNote}>{de?"Ein Moment, kein Feed.":"A moment, not a feed."}<small>{de?"Bild zur App-Idee":"Concept image"}</small></div></div>
     </section>
     <section data-reveal="up" className={s.contrast} id="story"><p className={s.kicker}>{de?"DAS PROBLEM MIT ENDLOSER AUSWAHL":"THE PROBLEM WITH ENDLESS CHOICE"}</p><h2>{de?"Noch ein Profil. Noch ein Swipe.":"Another profile. Another swipe."}<br/><em>{de?"Warum nicht weniger?":"What if there were fewer?"}</em></h2><p>{de?"Wir wollen, dass du dir Zeit für die Profile nimmst, statt sofort zum nächsten zu wechseln.":"We want you to spend time with each profile rather than immediately reaching for the next one."}</p><ResonComparison german={de}/></section>
     <section data-reveal="up" className={s.experience} id="experience">

@@ -1,3 +1,4 @@
+import { productKeys, products, STUDIO_LOGO } from "@/lib/products";
 /* eslint-disable @next/next/no-img-element -- ImageResponse renders embedded PNGs through Satori. */
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
@@ -7,15 +8,10 @@ const size = { width: 1200, height: 630 };
 export const dynamic = "force-static";
 
 export async function GET() {
-  const brands = [
-    { name: "Klex", file: "klex-logo.png" },
-    { name: "Noxa", file: "noxa-logo.png" },
-    { name: "Reson", file: "reson-logo.png" },
-    { name: "Elixa", file: "elixa-logo.png" },
-  ];
+  const brands = [{ name: "Klex", logo: STUDIO_LOGO }, ...productKeys.map(key => products[key])];
   const logos = await Promise.all(brands.map(async brand => ({
     ...brand,
-    src: `data:image/png;base64,${await readFile(join(process.cwd(), "public", "logos", brand.file), "base64")}`,
+    src: `data:image/png;base64,${await readFile(join(process.cwd(), "public", brand.logo), "base64")}`,
   })));
 
   return new ImageResponse(

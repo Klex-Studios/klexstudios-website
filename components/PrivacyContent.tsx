@@ -1,3 +1,4 @@
+import LegalAddress from "./LegalAddress";
 import type { Locale } from "@/lib/i18n";
 
 export default function PrivacyContent({ locale }: { locale: Locale }) {
@@ -11,13 +12,7 @@ export default function PrivacyContent({ locale }: { locale: Locale }) {
             Zusammenhang mit der App Elixa ist:
           </p>
           <p>
-            Kimi Kempe
-            <br />
-            Schlickelder Straße 294
-            <br />
-            49479 Ibbenbüren
-            <br />
-            Deutschland
+            <LegalAddress locale="de" />
           </p>
           <p>E-Mail: info.klexstudios@gmail.com</p>
         </section>
@@ -277,13 +272,7 @@ export default function PrivacyContent({ locale }: { locale: Locale }) {
           connection with the Elixa app is:
         </p>
         <p>
-          Kimi Kempe
-          <br />
-          Schlickelder Straße 294
-          <br />
-          49479 Ibbenbüren
-          <br />
-          Germany
+          <LegalAddress locale="en" />
         </p>
         <p>E-mail: info.klexstudios@gmail.com</p>
       </section>

@@ -1,30 +1,20 @@
+import { products } from "@/lib/products";
+import { getLocale, type LocaleProps } from "../locale";
 import { pageMetadata } from "@/lib/metadata";
-import { notFound } from "next/navigation";
 import NoxaProduct from "@/components/NoxaProduct";
-import { isLocale } from "@/lib/i18n";
 
-type Props = { params: Promise<{ locale: string }> };
-async function getLocale(params: Props["params"]) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  return locale;
-}
-
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: LocaleProps) {
   return pageMetadata(await getLocale(params), "noxa");
 }
 
-export default async function NoxaPage({ params }: Props) {
+export default async function NoxaPage({ params }: LocaleProps) {
   const locale = await getLocale(params);
   const de = locale === "de";
 
   return (
     <NoxaProduct locale={locale} config={{
       key: "noxa",
-      name: "Noxa",
-      logo: "/logos/noxa-logo.png",
-      accent: "#3B6DFF",
-      accentRgb: "59, 109, 255",
+      ...products.noxa,
       status: de ? "In Planung" : "In planning",
       snapshot: {
         lead: de

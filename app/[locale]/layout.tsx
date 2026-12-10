@@ -1,7 +1,7 @@
 import "../globals.css";
 import { siteMetadata } from "@/lib/metadata";
-import { notFound } from "next/navigation";
-import { isLocale, locales } from "@/lib/i18n";
+import { locales } from "@/lib/i18n";
+import { getLocale, type LocaleProps } from "./locale";
 
 export const metadata = siteMetadata;
 
@@ -12,15 +12,8 @@ export function generateStaticParams() {
 export default async function LocaleLayout({
   children,
   params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-
-  if (!isLocale(locale)) {
-    notFound();
-  }
+}: LocaleProps & { children: React.ReactNode }) {
+  const locale = await getLocale(params);
 
   return (
     <html lang={locale} data-scroll-behavior="smooth">

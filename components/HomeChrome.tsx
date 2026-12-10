@@ -1,3 +1,4 @@
+import { STUDIO_LOGO } from "@/lib/products";
 import WebsiteUpdated from "./WebsiteUpdated";
 import Image from "next/image";
 import Link from "next/link";
@@ -69,7 +70,7 @@ function Brand({
       href={routeFor(locale, "home")}
     >
       <Image
-        src="/logos/klex-logo.png"
+        src={STUDIO_LOGO}
         alt=""
         width={48}
         height={48}
@@ -129,7 +130,7 @@ export function HomeFooter({ locale, page = "home" }: { locale: Locale; page?: H
 
         <div className={styles.footerLegal}>
           <span>{t.footer.rights}</span>
-          {(page === "home" || page === "impressum" || page === "privacy") && <WebsiteUpdated locale={locale} withLabel />}
+          {(page === "home" || page === "impressum" || page === "privacy") && <WebsiteUpdated locale={locale} />}
 
           <Link
             href={routeFor(

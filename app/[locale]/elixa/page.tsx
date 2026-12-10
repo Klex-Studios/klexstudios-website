@@ -1,37 +1,17 @@
+import { products } from "@/lib/products";
+import { getLocale, type LocaleProps } from "../locale";
 import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 
 import ElixaProduct from "@/components/ElixaProduct";
-import { isLocale, type Locale } from "@/lib/i18n";
-
-type Props = {
-  params: Promise<{
-    locale: string;
-  }>;
-};
-
-async function getLocale(params: Props["params"]): Promise<Locale> {
-  const { locale } = await params;
-
-  if (!isLocale(locale)) {
-    notFound();
-  }
-
-  return locale;
-}
 
 export async function generateMetadata({
   params,
-}: Props): Promise<Metadata> {
-  const locale = await getLocale(params);
-  const de = locale === "de";
-  return pageMetadata(locale, "elixa", de
-      ? "Elixa ist eine App mit sieben Partyspielen. Wählt ein Spiel, fügt eure Namen hinzu und zieht die erste Karte. Die Android-App wird gerade intern getestet."
-      : "Elixa is an app with seven party games. Pick a game, add your names and draw the first card. The Android app is in internal testing.");
+}: LocaleProps): Promise<Metadata> {
+  return pageMetadata(await getLocale(params), "elixa");
 }
 
-export default async function ElixaPage({ params }: Props) {
+export default async function ElixaPage({ params }: LocaleProps) {
   const locale = await getLocale(params);
   const de = locale === "de";
 
@@ -40,10 +20,7 @@ export default async function ElixaPage({ params }: Props) {
       locale={locale}
       config={{
         key: "elixa",
-        name: "Elixa",
-        logo: "/logos/elixa-logo.png",
-        accent: "#38F06F",
-        accentRgb: "56, 240, 111",
+        ...products.elixa,
 
         status: de ? "Interner Test" : "Internal testing",
         platform: "Android",

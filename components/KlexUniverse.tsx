@@ -6,13 +6,14 @@ import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
+import { products } from "@/lib/products";
 import { routeFor, type Locale } from "@/lib/i18n";
 import s from "./KlexUniverse.module.css";
 
 const worlds = [
-  { key: "noxa",  name: "Noxa",  number: "01", x: 20, y: 25, de: "Entdecken", en: "Discover" },
-  { key: "reson", name: "Reson", number: "02", x: 81, y: 35, de: "Kennenlernen", en: "Connect" },
-  { key: "elixa", name: "Elixa", number: "03", x: 31, y: 74, de: "Zusammen spielen", en: "Play together" },
+  { key: "noxa",  name: products.noxa.name,  number: "01", x: 20, y: 25, de: "Entdecken", en: "Discover" },
+  { key: "reson", name: products.reson.name, number: "02", x: 81, y: 35, de: "Kennenlernen", en: "Connect" },
+  { key: "elixa", name: products.elixa.name, number: "03", x: 31, y: 74, de: "Zusammen spielen", en: "Play together" },
 ] as const;
 type World = (typeof worlds)[number];
 type Flight = {

@@ -1,30 +1,20 @@
+import { products } from "@/lib/products";
+import { getLocale, type LocaleProps } from "../locale";
 import { pageMetadata } from "@/lib/metadata";
-import { notFound } from "next/navigation";
 import ResonProduct from "@/components/ResonProduct";
-import { isLocale } from "@/lib/i18n";
 
-type Props = { params: Promise<{ locale: string }> };
-async function getLocale(params: Props["params"]) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  return locale;
-}
-
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: LocaleProps) {
   return pageMetadata(await getLocale(params), "reson");
 }
 
-export default async function ResonPage({ params }: Props) {
+export default async function ResonPage({ params }: LocaleProps) {
   const locale = await getLocale(params);
   const de = locale === "de";
 
   return (
     <ResonProduct locale={locale} config={{
       key: "reson",
-      name: "Reson",
-      logo: "/logos/reson-logo.png",
-      accent: "#A66CFF",
-      accentRgb: "166, 108, 255",
+      ...products.reson,
       status: de ? "In Entwicklung" : "In development",
       snapshot: {
         lead: de

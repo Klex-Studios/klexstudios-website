@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { products } from "@/lib/products";
 import { routeFor, type Locale } from "@/lib/i18n";
 import { logoPoints } from "./KlexNetwork.points";
 import s from "./KlexNetwork.module.css";
@@ -50,7 +51,7 @@ const features = {
     { de: ["Eine Community, in der man sich wohlfühlt.", "Wir wollen eine Community mit klaren Regeln gegen Belästigung und Ausgrenzung aufbauen. Nutzer sollen mitgestalten können, was Noxa für sie braucht."], en: ["A community where people feel welcome.", "We want to build a community with clear rules against harassment and exclusion. Users should have a say in what Noxa needs to work for them."] },
   ],
 } as const;
-const modeNames = { network: "Klex Studios", elixa: "Elixa", reson: "Reson", noxa: "Noxa" } as const;
+const modeNames = { network: "Klex Studios", elixa: products.elixa.name, reson: products.reson.name, noxa: products.noxa.name } as const;
 
 
 function seedRandom(seed: number) {

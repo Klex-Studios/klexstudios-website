@@ -1,5 +1,6 @@
 "use client";
 
+import { STUDIO_LOGO } from "@/lib/products";
 import Image from "next/image";
 import Link, { useLinkStatus } from "next/link";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
@@ -105,7 +106,7 @@ export default function StudioNavigation({ locale, page, home, links, languages,
     <a className={styles.skip} href="#main-content" onClick={skipToMain}>{labels.skip}</a>
     <div className={styles.bar}>
       <Link className={styles.brand} href={home} onClick={closeMenu}>
-        <Image src="/logos/klex-logo.png" alt="" width={42} height={42} sizes="42px" />
+        <Image src={STUDIO_LOGO} alt="" width={42} height={42} sizes="42px" />
         <span>Klex{" "}<small>Studios</small></span>
       </Link>
       <LayoutGroup id={id}>

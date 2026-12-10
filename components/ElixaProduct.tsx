@@ -1,3 +1,4 @@
+import { products } from "@/lib/products";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Check, Gamepad2, Users, Zap, SlidersHorizontal } from "lucide-react";
 import { ProductFrame, Wordmark, Status, Development, type ProductProps } from "./ProductDesignShared";
@@ -34,7 +35,7 @@ export default function ElixaProduct(props: ProductProps) {
       </div>
     </section>
     <section data-reveal="up" className={s.intensity}><p className={s.label}>{de?"EURE RUNDE. EURE REGELN.":"YOUR GROUP. YOUR RULES."}</p><h2>{de?"Wie persönlich darf es werden?":"How personal should it get?"}</h2><div className={s.levels}>{t.intensities.items.map((level,i)=><article key={level.tag} ><span>{level.tag}</span><h3>{level.title}</h3><div className={s.meter}>{[0,1,2].map(n=><i key={n} data-active={n<=i}/>)}</div><p>{level.text}</p></article>)}</div></section>
-    <section data-reveal="up" className={s.why}><div className={s.whyPhoto}><Image src="/images/home/elixa-game-night-v2.webp" alt={de?"Freunde bei einem gemeinsamen Spieleabend":"Friends enjoying a game night"} fill sizes="(max-width:700px) 100vw, 55vw"/></div><div className={s.whyCopy}><h2>{de?"Der Abend gehört euch.":"The night is yours."}</h2><p>{de?"Unser Ziel: Spielspaß ohne Werbefallen oder Abo-Druck.":"Our goal: uninterrupted play without ad traps or subscription pressure."}</p><ul>{(de?["Ein Handy für alle","Eigene Karten und Intensitäten","Runde starten, Namen eingeben, loslegen"]:["One phone for everyone","Distinct decks and intensity levels","Start a round, add names, play"]).map(x=><li key={x}><Check size={18}/>{x}</li>)}</ul></div></section>
+    <section data-reveal="up" className={s.why}><div className={s.whyPhoto}><Image src={products.elixa.photo} alt={de?"Freunde bei einem gemeinsamen Spieleabend":"Friends enjoying a game night"} fill sizes="(max-width:700px) 100vw, 55vw"/></div><div className={s.whyCopy}><h2>{de?"Der Abend gehört euch.":"The night is yours."}</h2><p>{de?"Unser Ziel: Spielspaß ohne Werbefallen oder Abo-Druck.":"Our goal: uninterrupted play without ad traps or subscription pressure."}</p><ul>{(de?["Ein Handy für alle","Eigene Karten und Intensitäten","Runde starten, Namen eingeben, loslegen"]:["One phone for everyone","Distinct decks and intensity levels","Start a round, add names, play"]).map(x=><li key={x}><Check size={18}/>{x}</li>)}</ul></div></section>
     <Development {...props}/>
   </ProductFrame>;
 }

@@ -1,3 +1,4 @@
+import type { ProductKey } from "@/lib/products";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Circle, Clock3 } from "lucide-react";
@@ -11,7 +12,7 @@ import effects from "./effects.module.css";
 type PhaseStatus = "done" | "current" | "planned";
 
 type ProductConfig = {
-  key: "noxa" | "reson" | "elixa";
+  key: ProductKey;
   name: string;
   logo: string;
   accent: string;

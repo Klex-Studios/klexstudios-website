@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { getDictionary, routeFor, type Locale, type PageKey } from "./i18n";
+import { alternateRoutes, getDictionary, routeFor, type Locale, type PageKey } from "./i18n";
+import { isProductKey, STUDIO_LOGO } from "./products";
 
 export const SITE_URL = "https://www.klexstudios.com";
 
-export function pageMetadata(locale: Locale, page: PageKey, customDescription?: string): Metadata {
+export function pageMetadata(locale: Locale, page: PageKey): Metadata {
   const t = getDictionary(locale);
   const titles = {
     home: t.meta.title,
@@ -21,10 +22,12 @@ export function pageMetadata(locale: Locale, page: PageKey, customDescription?: 
     impressum: `${t.legal.imprintTitle} – Klex Studios.`,
     privacy: `${t.legal.privacyTitle} – Klex Studios.`,
   };
+  const url = routeFor(locale, page);
+  const languages = alternateRoutes(page);
   const title = titles[page];
-  const description = customDescription ?? descriptions[page];
+  const description = descriptions[page];
   const socialTitle = page === "home" ? title : `${title} | Klex Studios`;
-  const product = page === "noxa" || page === "reson" || page === "elixa";
+  const product = isProductKey(page);
   const image = {
     url: product ? SITE_URL + "/opengraph-image/" + page : SITE_URL + "/opengraph-image",
     width: 1200,
@@ -36,13 +39,13 @@ export function pageMetadata(locale: Locale, page: PageKey, customDescription?: 
     title: page === "home" ? { absolute: title } : title,
     description,
     alternates: {
-      canonical: routeFor(locale, page),
-      languages: { de: routeFor("de", page), en: routeFor("en", page), "x-default": routeFor("en", page) },
+      canonical: url,
+      languages: { ...languages, "x-default": languages.en },
     },
     openGraph: {
       title: socialTitle,
       description,
-      url: routeFor(locale, page),
+      url,
       siteName: "Klex Studios",
       type: "website",
       locale: locale === "de" ? "de_DE" : "en_US",
@@ -67,8 +70,11 @@ export const siteMetadata: Metadata = {
   description:
     "Klex Studios builds digital products for real social moments, dating, events, parties, and connection.",
   icons: {
-    icon: { url: "/logos/klex-logo.png", type: "image/png" },
-    apple: "/logos/klex-logo.png",
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "1254x1254" },
+      { url: STUDIO_LOGO, type: "image/png" },
+    ],
+    apple: STUDIO_LOGO,
   },
   openGraph: {
     title: "Klex Studios",
