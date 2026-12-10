@@ -1,7 +1,7 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
-import styles from "./ProductCaseStudy.module.css";
+import styles from "./ElixaDemo.module.css";
 
 const decks = {
   de: [

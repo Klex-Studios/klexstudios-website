@@ -1,10 +1,9 @@
-﻿import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
-import ProductCaseStudy from "@/components/ProductCaseStudy";
+import NoxaProduct from "@/components/NoxaProduct";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-
 async function getLocale(params: Props["params"]) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -21,7 +20,7 @@ export default async function NoxaPage({ params }: Props) {
   const t = getDictionary(locale).noxa;
 
   return (
-    <ProductCaseStudy locale={locale} config={{
+    <NoxaProduct locale={locale} config={{
       key: "noxa",
       name: "Noxa",
       logo: "/logos/noxa-logo.png",

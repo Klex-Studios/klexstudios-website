@@ -1,10 +1,9 @@
-﻿import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
-import ProductCaseStudy from "@/components/ProductCaseStudy";
+import ResonProduct from "@/components/ResonProduct";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-
 async function getLocale(params: Props["params"]) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -21,7 +20,7 @@ export default async function ResonPage({ params }: Props) {
   const t = getDictionary(locale).reson;
 
   return (
-    <ProductCaseStudy locale={locale} config={{
+    <ResonProduct locale={locale} config={{
       key: "reson",
       name: "Reson",
       logo: "/logos/reson-logo.png",

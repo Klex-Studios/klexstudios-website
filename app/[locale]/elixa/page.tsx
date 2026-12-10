@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import ProductCaseStudy from "@/components/ProductCaseStudy";
+import ElixaProduct from "@/components/ElixaProduct";
 import { isLocale, type Locale } from "@/lib/i18n";
 
 type Props = {
@@ -37,7 +37,7 @@ export default async function ElixaPage({ params }: Props) {
   const screenRoot = "/images/elixa/screens-real";
 
   return (
-    <ProductCaseStudy
+    <ElixaProduct
       locale={locale}
       config={{
         key: "elixa",

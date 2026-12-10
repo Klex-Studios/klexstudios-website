@@ -1,0 +1,17 @@
+.section{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:40px;padding:35px;border:1px solid #60f88740;background:radial-gradient(ellipse at 90% 30%,#1b4a2d,#101910 60%);border-radius:26px;}
+.sectionHeading{min-width:0;display:grid;gap:15px;}
+.kicker{font-size:12px;color:#94ffa9;text-transform:uppercase;letter-spacing:.12em;font-weight:700;}
+.sectionHeading h2{font-size:clamp(25px,3vw,38px);}
+.sectionHeading p:last-child{color:#bdcfc2;}
+.galleryControls{display:flex;flex-wrap:wrap;gap:8px;}
+.galleryControls button,.demoActions button{padding:12px 17px;border-radius:30px;border:1px solid #ffffff30;color:#f8fff8;background:#0d1910;}
+.galleryControls button[aria-pressed=true],.demoActions .drawButton{background:#75fa92;color:#06210d;font-weight:750;}
+.demoCard{min-height:270px;padding:28px;border:1px solid #80ff9f66;border-radius:20px;box-shadow:0 14px 0 -7px #122a19,0 23px 0 -13px #122a19;background:#0c1e12;display:flex;}
+.demoCardText{display:flex;flex-direction:column;justify-content:space-between;gap:25px;width:100%;animation:cardIn .35s ease-out;}
+.demoCardText span{font-size:12px;color:#88ffa6;text-transform:uppercase;letter-spacing:.13em;font-weight:700;}
+.demoCardText p{font-size:clamp(25px,3.8vw,41px);font-weight:750;line-height:1.13!important;letter-spacing:-.04em;}
+.demoActions{display:flex;justify-content:space-between;gap:10px;margin-top:22px;}
+.demoActions button:disabled{opacity:.42;}
+@keyframes cardIn{from{opacity:0;transform:translateX(10px) rotate(1deg)}to{opacity:1;transform:none}}
+@media(max-width:800px){.section{grid-template-columns:1fr;gap:22px;padding:20px}.demoCard{min-height:220px;padding:20px}}
+@media(prefers-reduced-motion:reduce){.demoCardText{animation:none}}
